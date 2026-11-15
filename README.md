@@ -20,7 +20,7 @@ Statistics provided are such as: Appearance rate, Win rate and Winrate Rankings.
 
 ### 2. Cluster Diagram
 
-<img width="1900" height="900" alt="dashboard-cluster" src="https://github.com/user-attachments/assets/ba2fb4a1-f77f-4f39-9749-236ced651cf7" />
+<img width="1909" height="888" alt="dashboard-cluster" src="https://github.com/user-attachments/assets/cda1479a-0e83-43ea-968f-8b04131b7599" />
 
 Cluster diagram tab shows how statistics can be presented with 2 dimensions of information readily available.
 Heroes' statistics are displayed with win/appearance rates presented relative to each other at a single glance. Outliers become evident and can be investigated by hovering over them to reveal more details about them.
