@@ -8,7 +8,7 @@ Dashboard of an end-to-end pipeline from OpenDota API to streamlit.
 
 ## Project Overview
 This project requests data from the OpenDota API, cleans, validates and loads it onto PostgreSQL hosted on Neon.
-Dashboard is created using streamlit and hosted onto streamlit cloud.
+Dashboard is created using streamlit and will be hosted onto streamlit cloud.
 
 End result of such a site is contained within this repository which shows heroes statistics in a table and a cluster diagram.
 ### 1. Hero Statistics
