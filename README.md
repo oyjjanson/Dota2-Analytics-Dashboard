@@ -13,14 +13,14 @@ Dashboard is created using streamlit and hosted onto streamlit cloud.
 End result of such a site is contained within this repository which shows heroes statistics in a table and a cluster diagram.
 ### 1. Hero Statistics
 
-<img width="1879" height="840" alt="dashboard-statistics" src="https://github.com/user-attachments/assets/80585d48-166b-4a87-8ada-00ab1a107649" />
+<img width="1907" height="913" alt="dashboard-statistics" src="https://github.com/user-attachments/assets/c74a6ff2-d6c8-4666-81a1-219cad876514" />
 
 Hero statistics tab shows the statistics for all heroes in Dota2 based on the current/selected week that can be changed using the drop-down box on the right.
 Statistics provided are such as: Appearance rate, Win rate and Winrate Rankings.
 
 ### 2. Cluster Diagram
 
-<img width="1898" height="819" alt="dashboard-cluster" src="https://github.com/user-attachments/assets/6c93064c-ddad-4457-9216-36677e3b5b08" />
+<img width="1900" height="900" alt="dashboard-cluster" src="https://github.com/user-attachments/assets/ba2fb4a1-f77f-4f39-9749-236ced651cf7" />
 
 Cluster diagram tab shows how statistics can be presented with 2 dimensions of information readily available.
 Heroes' statistics are displayed with win/appearance rates presented relative to each other at a single glance. Outliers become evident and can be investigated by hovering over them to reveal more details about them.
