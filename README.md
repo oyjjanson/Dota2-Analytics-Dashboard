@@ -17,6 +17,7 @@ End result of such a site is contained within this repository which shows heroes
 <img width="1545" height="870" alt="Trending2" src="https://github.com/user-attachments/assets/c69c0efa-a145-441b-8744-4b403e577e7f" />
 
 Trending tab shows top 5 heroes of each rank and compared them throughout their ranks.
+
 Win rates area compared across rank tiers.
 
 ### 2. Hero Statistics
@@ -24,6 +25,7 @@ Win rates area compared across rank tiers.
 <img width="1907" height="913" alt="dashboard-statistics" src="https://github.com/user-attachments/assets/c74a6ff2-d6c8-4666-81a1-219cad876514" />
 
 Hero statistics tab shows the statistics for all heroes in Dota2 based on the current/selected week that can be changed using the drop-down box on the right.
+
 Statistics provided are such as: Appearance rate, Win rate and Winrate Rankings.
 
 ### 3. Cluster Diagram
@@ -31,6 +33,7 @@ Statistics provided are such as: Appearance rate, Win rate and Winrate Rankings.
 <img width="1528" height="873" alt="Cluster1" src="https://github.com/user-attachments/assets/306d4c2f-98be-4659-8fa8-df3e8e524cca" />
 
 Cluster diagram tab shows how statistics can be presented with 2 dimensions of information readily available.
+
 Heroes' statistics are displayed with win/appearance rates presented relative to each other at a single glance. Outliers become evident and can be investigated by hovering over them to reveal more details about them.
 
 ## System Architecture Diagram
@@ -55,6 +58,7 @@ Streamlit
 <img width="1915" height="916" alt="database_neon" src="https://github.com/user-attachments/assets/11e689b8-3656-4fe1-9f65-41f41380e2cc" />
 
 This project aims to pull ~3 million match data weekly and storing the entire thing is infeasible due to cloud storage constraints.
+
 Reformatted data for storage, from storing ~3million matches, to 127 (no. of heroes) rows of data per week and is able to accommodate extra features easily without having to significantly increase storage space.
 
 ### Feature #2: Implemented 3 DAGs for common uses
