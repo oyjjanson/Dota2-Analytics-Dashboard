@@ -36,6 +36,10 @@ Cluster diagram tab shows how statistics can be presented with 2 dimensions of i
 
 Heroes' statistics are displayed with win/appearance rates presented relative to each other at a single glance. Outliers become evident and can be investigated by hovering over them to reveal more details about them.
 
+Heroes are group into clusters using K-means algorithm and labelled accordingly. This gives the players perspective of the current meta depending on the grouped heroes and their current badges given. Interesting dynamics can be uncovered from toggling through filters and looking at the badges. 
+
+One such example would be having the "Niche" cluster labelled as "Highest win rate" while having the "Meta" cluster labelled as "Highest appearance rate" mostly being a phenomena in high ranked games. This can be seen as Niche heroes having more of an impact as rank increases. (Niche heroes benefit in higher ranks)
+
 ## System Architecture Diagram
 
 <img width="554" height="646" alt="System Architecure4" src="https://github.com/user-attachments/assets/256dd38c-4ad7-431e-a506-46381052fc9a" />
