@@ -18,7 +18,7 @@ End result of such a site is contained within this repository which shows heroes
 
 Trending tab shows top 5 heroes of each rank and compared them throughout their ranks.
 
-Win rates area compared across rank tiers.
+Win rates are compared across rank tiers.
 
 ### 2. Hero Statistics
 
