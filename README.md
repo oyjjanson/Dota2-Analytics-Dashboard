@@ -42,7 +42,7 @@ One such example would be having the "Niche" cluster labelled as "Highest win ra
 
 ## System Architecture Diagram
 
-<img width="554" height="646" alt="System Architecure4" src="https://github.com/user-attachments/assets/256dd38c-4ad7-431e-a506-46381052fc9a" />
+<img width="776" height="483" alt="System Architecure2" src="https://github.com/user-attachments/assets/60e5db44-381c-4dbb-9428-3a20b78bb4b2" />
 
 ## Technology Used
 Python/Pandas
