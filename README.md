@@ -21,9 +21,12 @@ Trending page shows top 5 heroes of each rank and compared them throughout their
 Win rates are compared across rank tiers to show how they perform throughout. This gives players insight as to which heroes have an increase/decrease effectiveness as rank increases. 
 
 Heroes have their performance gradient listed and separated into 3 categories:
-  High-Rank Specialists: increased effectiveness as rank increases
-  Rank-Consistent: consistent effectiveness as rank increases
-  Low-Rank Specialists: decreased effectiveness as rank increases
+
+  1. High-Rank Specialists: increased effectiveness as rank increases
+  
+  2. Rank-Consistent: consistent effectiveness as rank increases
+  
+  3. Low-Rank Specialists: decreased effectiveness as rank increases
 
 ### 2. Hero Statistics
 
