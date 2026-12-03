@@ -16,15 +16,20 @@ End result of such a site is contained within this repository which shows heroes
 <img width="1542" height="808" alt="Trending1" src="https://github.com/user-attachments/assets/79c16fc6-1606-45e1-a070-b5c21627f124" />
 <img width="1545" height="870" alt="Trending2" src="https://github.com/user-attachments/assets/c69c0efa-a145-441b-8744-4b403e577e7f" />
 
-Trending tab shows top 5 heroes of each rank and compared them throughout their ranks.
+Trending page shows top 5 heroes of each rank and compared them throughout their ranks.
 
-Win rates are compared across rank tiers.
+Win rates are compared across rank tiers to show how they perform throughout. This gives players insight as to which heroes have an increase/decrease effectiveness as rank increases. 
+
+Heroes have their performance gradient listed and separated into 3 categories:
+  High-Rank Specialists: increased effectiveness as rank increases
+  Rank-Consistent: consistent effectiveness as rank increases
+  Low-Rank Specialists: decreased effectiveness as rank increases
 
 ### 2. Hero Statistics
 
 <img width="1907" height="913" alt="dashboard-statistics" src="https://github.com/user-attachments/assets/c74a6ff2-d6c8-4666-81a1-219cad876514" />
 
-Hero statistics tab shows the statistics for all heroes in Dota2 based on the current/selected week that can be changed using the drop-down box on the right.
+Hero statistics page shows the statistics for all heroes in Dota2 based on the current/selected week that can be changed using the drop-down box on the right.
 
 Statistics provided are such as: Appearance rate, Win rate and Winrate Rankings.
 
@@ -32,7 +37,7 @@ Statistics provided are such as: Appearance rate, Win rate and Winrate Rankings.
 
 <img width="1528" height="873" alt="Cluster1" src="https://github.com/user-attachments/assets/306d4c2f-98be-4659-8fa8-df3e8e524cca" />
 
-Cluster diagram tab shows how statistics can be presented with 2 dimensions of information readily available.
+Cluster diagram page shows how statistics can be presented with 2 dimensions of information readily available.
 
 Heroes' statistics are displayed with win/appearance rates presented relative to each other at a single glance. Outliers become evident and can be investigated by hovering over them to reveal more details about them.
 
