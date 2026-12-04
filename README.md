@@ -47,7 +47,7 @@ Lacks analysis on how the entire player performs.
 
  ### Conclusion
 
-Mentioned platforms provide extensive Dota 2 statistics and analytical tools. However, this project implements custom analytical methodology, such as performance gradients and hero clustering. 
+Mentioned platforms provide extensive Dota 2 statistics and analytical tools. However, this project implements custom analytical methodology, such as performance gradients and hero clustering to investigate hero performance and trends.
 
 ## Data Requirements
 
