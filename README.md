@@ -54,7 +54,7 @@ Mentioned platforms provide extensive Dota 2 statistics and analytical tools. Ho
 
 ### Data Requirements
 
-We would like to output data that would be able to support:
+Given our previous conclusion on data we require, our output data must be able to support:
  1. Hero performance analysis across different skill brackets
  2. Filtering by rank - Allows user/owner to filter/analyse hero statistics by rank
  3. Filtering by week - Allows user/owner to filter/analyse hero statistics by week
