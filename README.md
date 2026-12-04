@@ -8,7 +8,7 @@ Dashboard of an end-to-end pipeline from OpenDota API to streamlit.
 
 ## Table of Contents
 * [Project Documentation](#project-objective)
-* [Existing platforms](# Existing platforms)
+* [Existing Platforms](#existing-platforms)
   * [Dotabuff](# 1. Dotabuff:)
   * [STRATZ](# 2. STRATZ:) 
 * [Existing platforms]
