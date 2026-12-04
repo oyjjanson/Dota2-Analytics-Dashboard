@@ -44,6 +44,10 @@ Similar to Dotabuff, features includes player statistics, match hero and hero st
 
 Lacks analysis on how the entire player performs.
 
+ ### Conclusion
+
+Mentioned platforms provide extensive Dota 2 statistics and analytical tools. However, this project implements custom analytical methodology, such as performance gradients and hero clustering. 
+
 ## Data Requirements
 
 We would like to output data that would be able to support:
