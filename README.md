@@ -50,6 +50,7 @@ We would like to output data that would be able to support:
  1. Hero performance analysis across different skill brackets
  2. Filtering by rank - Allows user/owner to filter/analyse hero statistics by rank
  3. Filtering by week - Allows user/owner to filter/analyse hero statistics by week
+ 4. Weekly ingestion to have a summary of the meta during the past week
 
 Ideal dataset should contain the following:
  1. Match ID - Unique identification of each match and duplicate prevention
