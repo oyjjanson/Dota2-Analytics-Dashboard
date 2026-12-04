@@ -32,8 +32,6 @@ Similar to Dotabuff, features includes player statistics, match hero and hero st
 
 Lacks analysis on how the entire player performs.
 
-End result of such a site is contained within this repository which shows heroes statistics in a table and a cluster diagram.
-
 # Project Overview
 
 ### 1. Trending
