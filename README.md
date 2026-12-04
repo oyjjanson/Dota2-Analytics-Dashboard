@@ -11,7 +11,8 @@ Dashboard of an end-to-end pipeline from OpenDota API to streamlit.
 * [Existing Platforms](#existing-platforms)
   * [Dotabuff](#1-dotabuff)
   * [STRATZ](#2-stratz) 
-* [Ingestion Options]
+* [Data Requirements](#data-requirements)
+
 
 ## Project Objective
 Dota 2 Weekly is aimed at building an exploratory analytics platform that investigates hero popularity, performance and behavioural patterns across different skill brackets using statistical analysis and machine learning.
@@ -42,6 +43,22 @@ Focuses on individual matches through analytics per match, performance modelling
 Similar to Dotabuff, features includes player statistics, match hero and hero statistics. Mostly focused on the individual player rather than the game as a whole. 
 
 Lacks analysis on how the entire player performs.
+
+## Data Requirements
+
+Data we would like to output would be able to support hero performance analysis across different skill brackets.
+
+Ideal dataset should contain the following:
+ 1. Match ID - Unique identification of each match and duplicate prevention
+ 2. Match timestamp - Historical analysis
+ 3. Game mode - Filtering for a "ranked" game mode
+ 4. Average Rank Tier - Grouping games by rank
+ 5. Heroes ID - Identifying heroes used in matches
+ 6. Match Outcome - Identifying win/losses
+
+With these fields, aggregated data will be sufficiently historical, consistent and structured to support downstream analysis.
+
+This will result in reliable match-level data that can be transformed into hero-level statistics.
 
 # Project Overview
 
