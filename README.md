@@ -7,11 +7,12 @@ Dashboard of an end-to-end pipeline from OpenDota API to streamlit.
 - Implemented data validation, error handling and automated database updates.
 
 ## Table of Contents
-* [Project Documentation](#project-objective)
+* [Project Objective](#project-objective)
 * [Existing Platforms](#existing-platforms)
-  * [Dotabuff](# 1. Dotabuff:)
-  * [STRATZ](# 2. STRATZ:) 
+  * [Dotabuff](#1.-dotabuff:)
+  * [STRATZ](#2.-stratz:) 
 * [Existing platforms]
+
 ## Project Objective
 Dota 2 Weekly is aimed at building an exploratory analytics platform that investigates hero popularity, performance and behavioural patterns across different skill brackets using statistical analysis and machine learning.
 This was done to fill a niche as most Dota2 analytics sites do not contain tools to investigate relationships across heroes based on performance and how each hero fit into the current meta.
