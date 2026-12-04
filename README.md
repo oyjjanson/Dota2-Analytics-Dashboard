@@ -6,11 +6,31 @@ Dashboard of an end-to-end pipeline from OpenDota API to streamlit.
 - Integrated PostgreSQL (Neon) with Streamlit to deliver interactive analytical dashboards.
 - Implemented data validation, error handling and automated database updates.
 
-## Project Overview
-This project requests data from the OpenDota API, cleans, validates and loads it onto PostgreSQL hosted on Neon.
-Dashboard is created using streamlit and will be hosted onto streamlit cloud.
+# Project Documentation
+Dota 2 Weekly is aimed at building an exploratory analytics platform that investigates hero popularity, performance and behavioural patterns across different skill brackets using statistical analysis and machine learning.
+This was done to fill a niche as most Dota2 analytics sites do not contain tools to investigate relationships across heroes based on performance and how each hero fit into the current meta.
+
+Rather than simply presenting existing statistics, the objective is to transform aggregated match data into meaningful analytical insights that help identify hero performance and patterns characteristics across different skill levels.
+
+## Existing platforms
+
+  ### 1. Dotabuff: Focused on player statistics, match history and hero statistics. 
+
+This allows players to explore hero performance, match history and player statistics.
+
+Most of the displayed statistics are populated tables with filters that users may use to investigate based on their curiosity.
+
+Exploring relationships using Dotabuff is mostly player driven.
+
+  ### 2. STRATZ: Focuses on individual matches through analytics per match, performance modelling of player and minute by minute statistics.
+
+Similar to Dotabuff, features includes player statistics, match hero and hero statistics. Mostly focused on the individual player rather than the game as a whole. 
+
+Lacks analysis on how the entire player performs.
 
 End result of such a site is contained within this repository which shows heroes statistics in a table and a cluster diagram.
+
+# Project Overview
 
 ### 1. Trending
 <img width="1542" height="808" alt="Trending1" src="https://github.com/user-attachments/assets/79c16fc6-1606-45e1-a070-b5c21627f124" />
