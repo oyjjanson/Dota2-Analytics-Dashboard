@@ -6,7 +6,13 @@ Dashboard of an end-to-end pipeline from OpenDota API to streamlit.
 - Integrated PostgreSQL (Neon) with Streamlit to deliver interactive analytical dashboards.
 - Implemented data validation, error handling and automated database updates.
 
-# Project Documentation
+## Table of Contents
+* [Project Documentation](#project-objective)
+* [Existing platforms](# Existing platforms)
+  * [Dotabuff](# 1. Dotabuff:)
+  * [STRATZ](# 2. STRATZ:) 
+* [Existing platforms]
+## Project Objective
 Dota 2 Weekly is aimed at building an exploratory analytics platform that investigates hero popularity, performance and behavioural patterns across different skill brackets using statistical analysis and machine learning.
 This was done to fill a niche as most Dota2 analytics sites do not contain tools to investigate relationships across heroes based on performance and how each hero fit into the current meta.
 
@@ -14,7 +20,9 @@ Rather than simply presenting existing statistics, the objective is to transform
 
 ## Existing platforms
 
-  ### 1. Dotabuff: Focused on player statistics, match history and hero statistics. 
+  ### 1. Dotabuff: 
+  
+Focused on player statistics, match history and hero statistics. 
 
 <img width="1215" height="717" alt="dotabuff_playerpage" src="https://github.com/user-attachments/assets/adbae559-0ebe-4db6-be44-c0538496ff05" />
 
@@ -24,7 +32,9 @@ Most of the displayed statistics are populated tables with filters that users ma
 
 Exploring relationships using Dotabuff is mostly player driven.
 
-  ### 2. STRATZ: Focuses on individual matches through analytics per match, performance modelling of player and minute by minute statistics.
+  ### 2. STRATZ: 
+  
+Focuses on individual matches through analytics per match, performance modelling of player and minute by minute statistics.
 
 <img width="1221" height="908" alt="stratz_playerpage" src="https://github.com/user-attachments/assets/690bc9cb-4576-4b6d-bdf7-196e7944bc50" />
 
