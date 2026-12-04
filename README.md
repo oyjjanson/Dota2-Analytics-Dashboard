@@ -12,7 +12,8 @@ Dashboard of an end-to-end pipeline from OpenDota API to streamlit.
   * [Dotabuff](#1-dotabuff)
   * [STRATZ](#2-stratz)
   * [Conclusion](#conclusion) 
-* [Data Requirements](#data-requirements)
+* [Data Source and Requirements](#data-source-and-requirements)
+  * [Data Requirements](#data-requirements)
 
 
 ## Project Objective
@@ -49,7 +50,9 @@ Lacks analysis on how the entire player performs.
 
 Mentioned platforms provide extensive Dota 2 statistics and analytical tools. However, this project implements custom analytical methodology, such as performance gradients and hero clustering to investigate hero performance and trends.
 
-## Data Requirements
+## Data Source and Requirements
+
+### Data Requirements
 
 We would like to output data that would be able to support:
  1. Hero performance analysis across different skill brackets
