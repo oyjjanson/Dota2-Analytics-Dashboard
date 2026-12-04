@@ -47,7 +47,7 @@ Lacks analysis on how the entire player performs.
 ## Data Requirements
 
 We would like to output data that would be able to support:
- 1. Hero performance analysis across different skill brackets.
+ 1. Hero performance analysis across different skill brackets
  2. Filtering by rank - Allows user/owner to filter/analyse hero statistics by rank
  3. Filtering by week - Allows user/owner to filter/analyse hero statistics by week
 
