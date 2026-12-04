@@ -16,6 +16,8 @@ Rather than simply presenting existing statistics, the objective is to transform
 
   ### 1. Dotabuff: Focused on player statistics, match history and hero statistics. 
 
+<img width="1215" height="717" alt="dotabuff_playerpage" src="https://github.com/user-attachments/assets/adbae559-0ebe-4db6-be44-c0538496ff05" />
+
 This allows players to explore hero performance, match history and player statistics.
 
 Most of the displayed statistics are populated tables with filters that users may use to investigate based on their curiosity.
@@ -23,6 +25,8 @@ Most of the displayed statistics are populated tables with filters that users ma
 Exploring relationships using Dotabuff is mostly player driven.
 
   ### 2. STRATZ: Focuses on individual matches through analytics per match, performance modelling of player and minute by minute statistics.
+
+<img width="1221" height="908" alt="stratz_playerpage" src="https://github.com/user-attachments/assets/690bc9cb-4576-4b6d-bdf7-196e7944bc50" />
 
 Similar to Dotabuff, features includes player statistics, match hero and hero statistics. Mostly focused on the individual player rather than the game as a whole. 
 
