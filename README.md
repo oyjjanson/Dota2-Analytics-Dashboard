@@ -90,12 +90,19 @@ OpenDota API provides multiple endpoints that could be used to obtain the data t
 <img width="1250" height="827" alt="opendota_endpoints" src="https://github.com/user-attachments/assets/a84de666-df93-41c3-81be-c35912cf346e" />
 
 **Endpoint 1: Match ID**
+https://api.opendota.com/api/matches/{match_id}
 
 
+**Endpoint 2: Pro Matches**
+https://api.opendota.com/api/proMatches
 
-**Endpoint 2: Pro matches**
+
+**Endpoint 3: Public Matches**
+https://api.opendota.com/api/publicMatches
 
 
+**Endpoint 4: Parsed Matches**
+https://api.opendota.com/api/parsedMatches
 
 # Project Overview
 
