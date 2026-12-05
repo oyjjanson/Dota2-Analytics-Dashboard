@@ -122,7 +122,7 @@ For a single call, we are able to obtain up to 500,000+ matches of Dota2 that fu
 
 Data will be organised using the medallion architecture.
 
-   1. Bronze Layer: This layer will ingest data from the Endpoint 4 as listed in the previous section. This layer will be the source of truth for external data, re-ingestion or audits can start from this layer
+   1. Bronze Layer: This layer will ingest data from the Endpoint 4 as listed in the previous section. This layer will be the source of truth for external data, re-ingestion or audits can start from this layer.
    2. Silver Layer: This layer will function as the transformation layer. Data will be cleaned and validated for used in our data downstream needs.
    3. Gold Layer: This layer will aggregates hero performance statistics such as appearance/win rates. Data is aggregated across individual rank tiers to support comparative performance analysis across different skill brackets.
 
