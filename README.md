@@ -196,7 +196,7 @@ Due to the amount of data obtained, storing the bronze layer on a server is infe
 
 ## Silver Layer
 
-This layer will cover the cleaning and validation of the upstream data.
+This layer will cover the cleaning and validation of the upstream data according to mentioned checks below.
 
 Function shown below will perform the following:
    1. Drop NaN rows
@@ -318,7 +318,7 @@ Logs show the following:
    3. Invalid data dropped in total - Line 70
    4. Dataframe of dropped records - Line 71 to 78
 
-Data has been cleaned for downstream layer for further processing of data while providing a summary of data that has been marked as invalid for further inspection.
+Data has been cleaned for downstream layer for further processing of data while providing a summary of data that has been marked as invalid and dropped from the cleaned dataframe.
 
 We will continue to refrain from uploading any kind of data from the silver layer as there is still 3 million entries of data that we would not like to store as-is.
 
