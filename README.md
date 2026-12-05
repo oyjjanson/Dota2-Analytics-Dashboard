@@ -17,6 +17,9 @@ Dashboard of an end-to-end pipeline from OpenDota API to streamlit.
   * [Data Requirements](#data-requirements)
   * [Data Endpoints](#data-endpoints)
 * [Data Architecture](#data-architecture)
+  *[Bronze Layer](#bronze-layer)
+  *[Silver Layer](#silver-layer)
+  *[Gold Layer](#gold-layer)
 
 
 # Project Objective
