@@ -20,7 +20,9 @@ Dashboard of an end-to-end pipeline from OpenDota API to streamlit.
   * [Bronze Layer](#bronze-layer)
   * [Silver Layer](#silver-layer)
   * [Gold Layer](#gold-layer)
-
+* [Data Modelling](#data-modelling)
+* [Dashboard Design](#dashboard-design)
+* [Orchestrating and Automating Pipelines](#Orchestrating-and-automating-pipeline)
 
 # Project Objective
 Dota 2 Weekly is aimed at building an exploratory analytics platform that investigates hero popularity, performance and behavioural patterns across different skill brackets using statistical analysis and machine learning.
