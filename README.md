@@ -131,6 +131,57 @@ Data will be organised using the medallion architecture.
 
 The resulting dataset is stored as an analytical table that serves as the primary data source for the Streamlit dashboard's analytics.
 
+Ingesting data will be done using Endpoint #4. We will be ingesting 7 times for each day of the week, every week to obtain data on past week's performance.
+
+Using filters that follows, we will be ingesting approximately 500,000+ records of matches per call.
+
+   1. Within provided timestamp - Ensuring no repeated records
+   2. Lobby type is "all pick"
+   3. Game mode is "ranked"
+
+```python
+def get_weekly_with_retry(retries,last_stop):
+    temp_last_stop = last_stop
+    try:
+        
+        for i in range(temp_last_stop,START_TIME,TIME_STEP):
+            
+            #INTENTIONAL ERROR
+            #num = random.randint(1, 10)
+            #if num > 10:
+                #raise ValueError("INTENTIONAL ERROR TRIGGERED")
+            print("Obtaining matches...")
+            base_url = f"https://api.opendota.com/api/explorer?sql=SELECT * FROM public_matches WHERE START_TIME >= {i} AND START_TIME < {i+TIME_STEP} AND {LOBBY_TYPE_} = lobby_type AND {GAME_MODE_} = game_mode"
+            temp_match = get_response(base_url)['rows']
+            print("Matches obtained...")
+            
+            temp_last_stop = i + TIME_STEP
+            ALL_MATCH.extend(temp_match)
+
+            curr_progress = i - END_TIME + TIME_STEP
+            total_progress = START_TIME - END_TIME
+            print(f"{curr_progress/total_progress*100}% completed...")
+            
+            print(f"Batch of {len(ALL_MATCH)} collected...")
+
+        print(f"No. of matches extracted: {len(ALL_MATCH)}")
+        return ALL_MATCH
+    except Exception as e:
+        print(f"Attempt failed: {e}")
+        if retries > 0:
+            print(f"Attempting retry... ({retries-1})TRIES REMAINING")
+            return get_weekly_with_retry(retries-1,temp_last_stop)
+
+        else:
+            raise Exception("Request failed after all retries")
+```
+
+## Bronze Layer
+
+## Silver Layer
+
+## Gold Layer
+
 # Project Overview
 
 ### 1. Trending
