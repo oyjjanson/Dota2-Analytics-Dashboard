@@ -99,21 +99,23 @@ For a single call, we are able to obtain comprehensive information on a particul
 **Endpoint 2: Pro Matches**
 https://api.opendota.com/api/proMatches
 
-This endpoint retrieves match records with a match_id or specified parameter value below the provided threshold. The information provided by this does cover our use case such as, winning side, timestamp, heroes used. However, this endpoint only returns pro matches and is unable to represent how the general player base of Dota 2 performs.
+This endpoint retrieves the latest 100 match records with a match_id or specified parameter value below the provided threshold for pro matches. The information provided by this does cover our use case such as, winning side, timestamp, heroes used. However, this endpoint only returns pro matches and is unable to represent how the general player base of Dota 2 performs.
 
 For a single call, we are able to obtain up to a 100 matches that pro players have played which is sufficient for our use case, if we were only analysing pro players and not the whole player base. This endpoint is more suited for pro player/tournament analysis.
 
 **Endpoint 3: Public Matches**
 https://api.opendota.com/api/publicMatches
 
+This endpoint retrieves a random sample of 100 match records with a match_id or specified parameter value below the provided threshold, other parameters include a min_rank and max_rank that filters specifically for ranked matches within those numbers. The information provided covers all of our use case such as, winning side, timestamp, heroes used, game mode and rank tier.
 
-**Endpoint 4: Parsed Matches**
-https://api.opendota.com/api/parsedMatches
+For a single call, we are able to obtain 100 randomly sampled matches of public matches. Despite satisfying most of our data requirements, this endpoint supplies incomplete data as we would like to aggregate over a all of the matches played by the player based rather than a random 100.
 
-
-**Endpoint 5: Explorer**
+**Endpoint 4: Explorer**
 https://api.opendota.com/api/explorer
 
+This endpoint retrieves a large batch of data with the submission of arbitrary SQL queries to the database. SQL query can be used to filter for time stamps - making incremental loading of data easier, game mode - narrowing the search parameters to only ranked games of Dota. The data provided covers all our use case such as, winning side, timestamp, heroes used, game mode and rank tier. The number of ranked matches returned is almost always limited by the timeout duration of the request. Limit seems to be around 500,000 to 800,000 matches.
+
+For a single call, we are able to obtain up to 500,000+ matches of Dota2 that fulfils our use case.
 
 # Project Overview
 
