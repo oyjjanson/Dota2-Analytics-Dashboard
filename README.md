@@ -6,7 +6,7 @@ Dashboard of an end-to-end pipeline from OpenDota API to streamlit.
 - Integrated PostgreSQL (Neon) with Streamlit to deliver interactive analytical dashboards.
 - Implemented data validation, error handling and automated database updates.
 
-## Table of Contents
+# Table of Contents
 * [Project Objective](#project-objective)
 * [Existing Platforms](#existing-platforms)
   * [Dotabuff](#1-dotabuff)
@@ -17,15 +17,15 @@ Dashboard of an end-to-end pipeline from OpenDota API to streamlit.
   * [Data Requirements](#data-requirements)
 
 
-## Project Objective
+# Project Objective
 Dota 2 Weekly is aimed at building an exploratory analytics platform that investigates hero popularity, performance and behavioural patterns across different skill brackets using statistical analysis and machine learning.
 This was done to fill a niche as most Dota2 analytics sites do not contain tools to investigate relationships across heroes based on performance and how each hero fit into the current meta.
 
 Rather than simply presenting existing statistics, the objective is to transform aggregated match data into meaningful analytical insights that help identify hero performance and patterns characteristics across different skill levels.
 
-## Existing platforms
+# Existing platforms
 
-  ### 1. Dotabuff: 
+  ## 1. Dotabuff: 
   
 Focused on player statistics, match history and hero statistics. 
 
@@ -37,7 +37,7 @@ Most of the displayed statistics are populated tables with filters that users ma
 
 Exploring relationships using Dotabuff is mostly player driven.
 
-  ### 2. STRATZ: 
+  ## 2. STRATZ: 
   
 Focuses on individual matches through analytics per match, performance modelling of player and minute by minute statistics.
 
@@ -47,13 +47,19 @@ Similar to Dotabuff, features includes player statistics, match hero and hero st
 
 Lacks analysis on how the entire player performs.
 
- ### Conclusion
+ ## Conclusion
 
 Mentioned platforms provide extensive Dota 2 statistics and analytical tools. However, this project implements custom analytical methodology, such as performance gradients and hero clustering to investigate hero performance and trends.
 
-## Data Source and Requirements
+# Data Source and Requirements
 
-### Data Requirements
+## Data Source
+
+Project uses OpenDota API as its data source. It is a REST-based API that provides Dota2 match data, player statistics and hero analytics. It is able to provide raw match-level statistical data that can be used to build the analytical features we want. The OpenDota API has a free tier and a paid tier, the free tier's mean feature is that it has a call limit of 3000 calls/day and 60 calls/min. This will be sufficient for our use case as it has features that allows us to use 1 call for a batch of 500,000+ matches to be aggregated making it extremely call-efficient.
+
+<img width="906" height="689" alt="opendota_ingestion" src="https://github.com/user-attachments/assets/6df6cab7-62ce-41af-b90a-317b180fbe7b" />
+
+## Data Requirements
 
 Given our previous conclusion on data we require, our output data must be able to support:
  1. Hero performance analysis across different skill brackets
@@ -72,12 +78,6 @@ Ideal dataset should contain the following:
 With these fields, aggregated data will be sufficiently historical, consistent and structured to support downstream analysis.
 
 This will result in reliable match-level data that can be transformed into hero-level statistics.
-
-### Data Source
-
-Project uses OpenDota API as its data source. It is a REST-based API that provides Dota2 match data, player statistics and hero analytics. It is able to provide raw match-level statistical data that can be used to build the analytical features we want. The OpenDota API has a free tier and a paid tier, the free tier's mean feature is that it has a call limit of 3000 calls/day and 60 calls/min. This will be sufficient for our use case as it has features that allows us to use 1 call for a batch of 500,000+ matches to be aggregated making it extremely call-efficient.
-
-<img width="906" height="689" alt="opendota_ingestion" src="https://github.com/user-attachments/assets/6df6cab7-62ce-41af-b90a-317b180fbe7b" />
 
 # Project Overview
 
