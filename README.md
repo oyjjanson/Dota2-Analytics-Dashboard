@@ -92,6 +92,9 @@ OpenDota API provides multiple endpoints that could be used to obtain the data t
 **Endpoint 1: Match ID**
 https://api.opendota.com/api/matches/{match_id}
 
+This endpoint returns comprehensive data on a parameter(match id). In addition to most of the data that we need, it returns data such as, objective taken, picks and bans, player id, throws, pause time and duration and much more.
+
+For a single call, we are able to obtain comprehensive information on a particular match. The amount of information returned exceeds our use case by a great deal. This endpoint is more suited for comprehensive features that analyses individual matches than the game state as a whole.
 
 **Endpoint 2: Pro Matches**
 https://api.opendota.com/api/proMatches
@@ -103,6 +106,11 @@ https://api.opendota.com/api/publicMatches
 
 **Endpoint 4: Parsed Matches**
 https://api.opendota.com/api/parsedMatches
+
+
+**Endpoint 5: Explorer**
+https://api.opendota.com/api/explorer
+
 
 # Project Overview
 
