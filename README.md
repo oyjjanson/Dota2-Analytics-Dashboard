@@ -141,7 +141,7 @@ Using filters that follows, we will be ingesting approximately 500,000+ records 
 
 ## Bronze Layer
 
-It should be noted that an error handling feature has been added to the retrieval function to handle transient errors that are rectified upon retries. A retry logic and check-pointing feature has also been added to the function to create a more robust from of data retrieval. The implemented retry logic and check-pointing ensures smooth handling of transient errors without losing previously retrieved data. Code is shown below.
+It should be noted that an error handling feature has been added to the retrieval function to handle transient errors that are rectified upon retries. A retry logic and check-pointing feature has also been added to the function to create a more robust from of data retrieval. The implemented retry logic and check-pointing ensures smooth handling of transient errors without losing previously retrieved data. Code is as shown below.
 
 ```python
 def get_weekly_with_retry(retries,last_stop):
@@ -179,6 +179,16 @@ def get_weekly_with_retry(retries,last_stop):
         else:
             raise Exception("Request failed after all retries")
 ```
+
+Image below shows the logs of the above code's output.
+
+<img width="1182" height="744" alt="logs_bronze1" src="https://github.com/user-attachments/assets/6b5b1a05-ea46-4c8c-8908-d6b7ed3cec95" />
+
+Logs show the following:
+   1. Dealing with transient errors - It reports a transient error at line 16 and automatically retries it at line 18 showing its robustness as it continues without losing progress entirely
+   2. Outputs a data frame with 3 million records - Line 39 to line 46.
+
+Due to the amount of data obtained, storing the bronze layer on a server is infeasible for our use case as this only accommodates one week of data and we intend to store multiple weeks for analysis.
 
 ## Silver Layer
 
