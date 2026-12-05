@@ -141,6 +141,8 @@ Using filters that follows, we will be ingesting approximately 500,000+ records 
 
 ## Bronze Layer
 
+This layer will cover ingestion of data from selected endpoint.
+
 It should be noted that an error handling feature has been added to the retrieval function to handle transient errors that are rectified upon retries. A retry logic and check-pointing feature has also been added to the function to create a more robust from of data retrieval. The implemented retry logic and check-pointing ensures smooth handling of transient errors without losing previously retrieved data. Code is as shown below.
 
 ```python
@@ -186,11 +188,135 @@ Image below shows the logs of the above code's output.
 
 Logs show the following:
    1. Dealing with transient errors - It reports a transient error at line 16 and automatically retries it at line 18 showing its robustness as it continues without losing progress entirely
-   2. Outputs a data frame with 3 million records - Line 39 to line 46.
+   2. Outputs a data frame with 3 million records - Line 39 to line 46 shows a sample of the top few rows
 
 Due to the amount of data obtained, storing the bronze layer on a server is infeasible for our use case as this only accommodates one week of data and we intend to store multiple weeks for analysis.
 
 ## Silver Layer
+
+This layer will cover the cleaning and validation of the upstream data.
+
+Function shown below will perform the following:
+   1. Drop NaN rows
+   2. match_id is valid integer
+   3. radiant_win is valid boolean value - Checks if a game has been won by either side, removes record otherwise
+   4. start_time is valid between START_TIME and END_TIME - Checks if timestamp on game is within requested time in explorer endpoint
+   5. duration is valid integer - Checks if duration of game is more than 0, this prevents games that were ended early due to disconnects, leaves, etc.
+   6. radiant_team is valid list and has a length of 5 - Checks if all 5 heroes were selected thus commencing a legitimate game without any bugs that caused uneven games e.g., 4v5
+   7. dire_team is valid list and has length of 5 - Same as radiant_win
+   8. avg_rank_tier is valid float or valid integer - Checks if game is within rank tiers 0 to 90
+
+```python
+def is_valid_integer(x):
+    return isinstance(x, int) and not isinstance(x, bool)
+
+def is_valid_float(x):
+    return isinstance(x, float)
+
+def is_valid_list(x):
+    return isinstance(x, list)
+
+def df_clean(matches):
+    
+    df = pd.DataFrame(matches)
+    print(df.head(5))
+    #df_copy = df.copy()
+    df_len_original = len(df)
+    print(f"length of original: {df_len_original}")
+
+    dropped_rows = df[df.isna().any(axis=1)].copy()
+    df = df.dropna().reset_index(drop=True)
+    print(f"No. of NaN rows dropped: {len(dropped_rows)}")
+    print(f"No. of rows retained: {len(df)}")
+
+    print("=====Invalid data=====")
+    valid_match_id = df["match_id"].apply(is_valid_integer)
+    print(f"No. invalid match_id: {(~valid_match_id).sum()}")
+
+    valid_radiant_win = df["radiant_win"].isin([True, False])
+    print(f"No. invalid radiant_win: {(~valid_radiant_win).sum()}")
+
+    valid_start_time_1 = df["start_time"].apply(is_valid_integer)
+    valid_start_time_2 = (
+        pd.to_numeric(df["start_time"], errors="coerce").between(
+            END_TIME,
+            START_TIME
+        )
+    )
+    print(f"No. start_time_1: {(~valid_start_time_1).sum()}")
+    print(f"No. start_time_2: {(~valid_start_time_2).sum()}")
+
+    valid_duration_1 = df["duration"].apply(is_valid_integer)
+    valid_duration_2 = df["duration"].apply(lambda x: x > 0)
+    print(f"No. duration_1: {(~valid_duration_1).sum()}")
+    print(f"No. duration_2: {(~valid_duration_2).sum()}")
+
+    valid_game_mode_1 = df["game_mode"].apply(is_valid_integer)
+    valid_game_mode_2 = df["game_mode"].apply(lambda x: x == 22)
+    print(f"No. game_mode_1: {(~valid_game_mode_1).sum()}")
+    print(f"No. game_mode_2: {(~valid_game_mode_2).sum()}")
+
+    valid_radiant_team_1 = df["radiant_team"].apply(is_valid_list)
+    valid_radiant_team_2 = df["radiant_team"].apply(lambda x: len(x) == 5)
+    print(f"No. radiant_team_1: {(~valid_radiant_team_1).sum()}")
+    print(f"No. radiant_team_2: {(~valid_radiant_team_2).sum()}")
+
+    valid_dire_team_1 = df["dire_team"].apply(is_valid_list)
+    valid_dire_team_2 = df["dire_team"].apply(lambda x: len(x) == 5)
+    print(f"No. dire_team_1: {(~valid_dire_team_1).sum()}")
+    print(f"No. dire_team_2: {(~valid_dire_team_2).sum()}")
+
+    valid_avg_rank_tier_1 = df["avg_rank_tier"].apply(is_valid_float or is_valid_integer)
+    valid_avg_rank_tier_2 = df["avg_rank_tier"].apply(lambda x: x < 90)
+    print(f"No. avg_rank_tier_1: {(~valid_avg_rank_tier_1).sum()}")
+    print(f"No. avg_rank_tier_2: {(~valid_avg_rank_tier_2).sum()}")
+
+    valid_records = (
+        valid_match_id
+        & valid_radiant_win
+        
+        & valid_start_time_1
+        & valid_start_time_2
+
+        & valid_duration_1
+        & valid_duration_2
+
+        & valid_game_mode_1
+        & valid_game_mode_2
+
+        &valid_radiant_team_1
+        &valid_radiant_team_2
+
+        &valid_dire_team_1
+        &valid_dire_team_2
+
+        &valid_avg_rank_tier_1
+        &valid_avg_rank_tier_2
+    ) 
+
+    df_invalid = df[~valid_records].copy()
+    df_clean = df[valid_records].copy()
+    print("=====END OF INVALID DATA=====")
+    print("Original records:", len(df))
+    print("Valid records:", len(df_clean))
+    print("Invalid records:", len(df_invalid))
+
+    print(df_invalid)
+
+    return df, df_clean, df_invalid
+```
+
+Below shows logs of the code mentioned.
+
+<img width="1205" height="562" alt="logs_silver1" src="https://github.com/user-attachments/assets/5ff1cf1c-7f67-45b1-9e1c-541eb620beff" />
+
+Logs show the following:
+   1. Dropped NaN records - Line 50
+   2. Invalid data per type - Line 52 to line 66
+   3. Invalid data dropped in total - Line 70
+   4. Dataframe of dropped records - Line 71 to 78
+
+Data has been cleaned for downstream layer for further processing of data while providing a summary of data that has been marked as invalid for further inspection.
 
 ## Gold Layer
 
