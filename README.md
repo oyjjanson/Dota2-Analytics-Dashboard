@@ -15,6 +15,7 @@ Dashboard of an end-to-end pipeline from OpenDota API to streamlit.
 * [Data Source and Requirements](#data-source-and-requirements)
   * [Data Source](#data-source)
   * [Data Requirements](#data-requirements)
+  * [Data Endpoints](#data-endpoints)
 
 
 # Project Objective
@@ -57,9 +58,9 @@ Mentioned platforms provide extensive Dota 2 statistics and analytical tools. Ho
 
 Project uses OpenDota API as its data source. It is a REST-based API that provides Dota2 match data, player statistics and hero analytics. It is able to provide raw match-level statistical data that can be used to build the analytical features we want. The OpenDota API has a free tier and a paid tier, the free tier's mean feature is that it has a call limit of 3000 calls/day and 60 calls/min. This will be sufficient for our use case as it has features that allows us to use 1 call for a batch of 500,000+ matches to be aggregated making it extremely call-efficient.
 
-Other viable data source options include: STRATZ API and Steam Web API. 
-
 <img width="906" height="689" alt="opendota_ingestion" src="https://github.com/user-attachments/assets/6df6cab7-62ce-41af-b90a-317b180fbe7b" />
+
+Other viable data source options include: STRATZ API and Steam Web API. 
 
 ## Data Requirements
 
@@ -68,6 +69,7 @@ Given our previous conclusion on data we require, our output data must be able t
  2. Filtering by rank - Allows user/owner to filter/analyse hero statistics by rank
  3. Filtering by week - Allows user/owner to filter/analyse hero statistics by week
  4. Weekly ingestion to have a summary of the meta during the past week
+ 5. Comprehensive enough to represent the weekly performance of all heroes throughout all ranks, everyday
 
 Ideal dataset should contain the following:
  1. Match ID - Unique identification of each match and duplicate prevention
@@ -80,6 +82,10 @@ Ideal dataset should contain the following:
 With these fields, aggregated data will be sufficiently historical, consistent and structured to support downstream analysis.
 
 This will result in reliable match-level data that can be transformed into hero-level statistics.
+
+## Data Endpoints
+
+OpenDota API provides multiple endpoints that could be used to obtain the data that we desire.
 
 # Project Overview
 
