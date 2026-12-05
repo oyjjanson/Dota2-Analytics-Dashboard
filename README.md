@@ -115,7 +115,7 @@ https://api.opendota.com/api/explorer
 
 This endpoint retrieves a large batch of data with the submission of arbitrary SQL queries to the database. SQL query can be used to filter for time stamps - making incremental loading of data easier, game mode - narrowing the search parameters to only ranked games of Dota. The data provided covers all our use case such as, winning side, timestamp, heroes used, game mode and rank tier. The number of ranked matches returned is almost always limited by the timeout duration of the request. Limit seems to be around 500,000 to 800,000 matches.
 
-For a single call, we are able to obtain up to 500,000+ matches of Dota2 that fulfils our use case.
+For a single call, we are able to obtain up to 500,000+ matches of Dota2 that fulfils our use case. This should be ideal for our data needs.
 
 # Project Overview
 
