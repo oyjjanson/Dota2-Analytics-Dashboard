@@ -57,6 +57,8 @@ Mentioned platforms provide extensive Dota 2 statistics and analytical tools. Ho
 
 Project uses OpenDota API as its data source. It is a REST-based API that provides Dota2 match data, player statistics and hero analytics. It is able to provide raw match-level statistical data that can be used to build the analytical features we want. The OpenDota API has a free tier and a paid tier, the free tier's mean feature is that it has a call limit of 3000 calls/day and 60 calls/min. This will be sufficient for our use case as it has features that allows us to use 1 call for a batch of 500,000+ matches to be aggregated making it extremely call-efficient.
 
+Other viable data source options include: STRATZ API and Steam Web API. 
+
 <img width="906" height="689" alt="opendota_ingestion" src="https://github.com/user-attachments/assets/6df6cab7-62ce-41af-b90a-317b180fbe7b" />
 
 ## Data Requirements
