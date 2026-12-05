@@ -26,7 +26,7 @@ Dashboard of an end-to-end pipeline from OpenDota API to streamlit.
 Dota 2 Weekly is aimed at building an exploratory analytics platform that investigates hero popularity, performance and behavioural patterns across different skill brackets using statistical analysis and machine learning.
 This was done to fill a niche as most Dota2 analytics sites do not contain tools to investigate relationships across heroes based on performance and how each hero fit into the current meta.
 
-Rather than simply presenting existing statistics, the objective is to transform aggregated match data into meaningful analytical insights that help identify hero performance and patterns characteristics across different skill levels.
+Rather than simply presenting existing statistics, the objective is to transform aggregated match data into meaningful analytical insights that help identify hero performance and patterns characteristics across different skill levels along with appropriate visuals.
 
 # Existing platforms
 
@@ -50,11 +50,11 @@ Focuses on individual matches through analytics per match, performance modelling
 
 Similar to Dotabuff, features includes player statistics, match hero and hero statistics. Mostly focused on the individual player rather than the game as a whole. 
 
-Lacks analysis on how the entire player performs.
+Lacks analysis on how the entire player base performs.
 
  ## Conclusion
 
-Mentioned platforms provide extensive Dota 2 statistics and analytical tools. However, this project implements custom analytical methodology, such as performance gradients and hero clustering to investigate hero performance and trends.
+Mentioned platforms provide extensive Dota 2 statistics and analytical tools mostly for a single player but lack visualisations for how the spectrum of players perform. However, this project implements custom analytical methodology, such as performance gradients and hero clustering to investigate hero performance and trends across the player base.
 
 # Data Source and Requirements
 
