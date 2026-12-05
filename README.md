@@ -101,6 +101,8 @@ https://api.opendota.com/api/proMatches
 
 This endpoint retrieves match records with a match_id or specified parameter value below the provided threshold. The information provided by this does cover our use case such as, winning side, timestamp, heroes used. However, this endpoint only returns pro matches and is unable to represent how the general player base of Dota 2 performs.
 
+For a single call, we are able to obtain up to a 100 matches that pro players have played which is sufficient for our use case, if we were only analysing pro players and not the whole player base. This endpoint is more suited for pro player/tournament analysis.
+
 **Endpoint 3: Public Matches**
 https://api.opendota.com/api/publicMatches
 
