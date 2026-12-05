@@ -77,8 +77,7 @@ This will result in reliable match-level data that can be transformed into hero-
 
 Project uses OpenDota API as its data source. It is a REST-based API that provides Dota2 match data, player statistics and hero analytics. It is able to provide raw match-level statistical data that can be used to build the analytical features we want. The OpenDota API has a free tier and a paid tier, the free tier's mean feature is that it has a call limit of 3000 calls/day and 60 calls/min. This will be sufficient for our use case as it has features that allows us to use 1 call for a batch of 500,000+ matches to be aggregated making it extremely call-efficient.
 
-<img width="849" height="485" alt="opendota_ingestion" src="https://github.com/user-attachments/assets/2aa6787e-1bb2-40f8-9d7d-c18cd8f5a8b9" />
-
+<img width="906" height="689" alt="opendota_ingestion" src="https://github.com/user-attachments/assets/6df6cab7-62ce-41af-b90a-317b180fbe7b" />
 
 # Project Overview
 
