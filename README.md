@@ -139,7 +139,8 @@ Using filters that follows, we will be ingesting approximately 500,000+ records 
    2. Lobby type is "all pick"
    3. Game mode is "ranked"
 
-Upon many tests to retrieve data from Endpoint #4,
+## Bronze Layer
+
 It should be noted that an error handling feature has been added to the retrieval function to handle transient errors that are rectified upon retries. A retry logic and check-pointing feature has also been added to the function to create a more robust from of data retrieval. The implemented retry logic and check-pointing ensures smooth handling of transient errors without losing previously retrieved data. Code is shown below.
 
 ```python
@@ -178,8 +179,6 @@ def get_weekly_with_retry(retries,last_stop):
         else:
             raise Exception("Request failed after all retries")
 ```
-
-## Bronze Layer
 
 ## Silver Layer
 
