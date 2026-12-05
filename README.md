@@ -85,7 +85,9 @@ This will result in reliable match-level data that can be transformed into hero-
 
 ## Data Endpoints
 
-OpenDota API provides multiple endpoints that could be used to obtain the data that we desire.
+OpenDota API provides multiple endpoints that could be used to obtain the data that we desire. Image below showcases some of the few endpoints we may use to fulfil our data requirements.
+
+<img width="1250" height="827" alt="opendota_endpoints" src="https://github.com/user-attachments/assets/a84de666-df93-41c3-81be-c35912cf346e" />
 
 # Project Overview
 
