@@ -318,6 +318,8 @@ Logs show the following:
 
 Data has been cleaned for downstream layer for further processing of data while providing a summary of data that has been marked as invalid for further inspection.
 
+We will continue to refrain from uploading any kind of data from the silver layer as there is still 3 million entries of data that we would not like to store as-is.
+
 ## Gold Layer
 
 # Project Overview
