@@ -357,6 +357,12 @@ Our set of fields to store our data is as follows:
    7. localized_name - Name of hero based on id (string)
    8. timestamp - Time of last Saturday at 00:00 of data ingestion (integer)
 
+Code below has been divided into 2 iterations.
+
+   1. First part iterates through upstream data to count total appearances and total wins of all heroes for each rank tier.
+   2. Second part iterates through the tiers to calculate each appearance rate and win rate of all heroes for each rank tier.
+
+
 ```python
 def win_rate_count(df):
     #TRANSFORMATION
@@ -424,6 +430,14 @@ def win_rate_count(df):
 
     return hero_stats
 ```
+
+Logs shown below are an example of its output:
+
+<img width="1227" height="787" alt="logs_gold1" src="https://github.com/user-attachments/assets/12f18b19-bf9a-44ea-9a49-0bd422b1df91" />
+
+Each record has a unique hero_id, rank_tier and timestamp. Making data retrieval easy for out use case for dash-boarding/analysis.
+
+We have created a Dataframe with our selected fields as mentioned above, readying it to be uploaded into a database.
 
 # Project Overview
 
