@@ -137,7 +137,7 @@ Data quality ingested shall be assessed by DAMA's (International organisation fo
    7. Relevance - The data should relate to our use case
 
 | Endpoint | Consistency | Accuracy | Validity | Completeness | Timeliness | Uniqueness | Relevance | Ingest |
-| -------- | -------- | -------- | -------- | -------- | -------- | -------- | -------- | -------- |
+| :--------: | :--------: | :--------: | :--------: | :--------: | :--------: | :--------: | :--------: | :--------: |
 | Match ID | :white_check_mark: |  |  | :white_check_mark: |  |  | :white_check_mark: | :x: |
 | Pro Matches | :white_check_mark: |  |  | :white_check_mark: |  |  | :x: | :x: |
 | Public Matches | :white_check_mark: |  |  | :x: |  |  | :white_check_mark: | :x: |
