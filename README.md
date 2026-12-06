@@ -17,6 +17,7 @@ Dashboard of an end-to-end pipeline from OpenDota API to streamlit.
   * [Data Requirements](#data-requirements)
   * [Data Quality](#data-quality)
   * [Data Endpoints](#data-endpoints)
+  * [Data Evaluation](#data-evaluation)
 * [Data Architecture](#data-architecture)
   * [Bronze Layer](#bronze-layer)
   * [Silver Layer](#silver-layer)
@@ -92,14 +93,15 @@ This will result in reliable match-level data that can be transformed into hero-
 
 ## Data Quality
 
-Data quality ingested shall be assessed by DAMA's (International organisation for enterprise data management) standard to serve as a baseline.
+Data quality ingested shall be assessed by DAMA's (International organisation for enterprise data management) standard to serve as a baseline. In addition to the mentioned standards, we will add relevance for good measure. Endpoints we mention will be evaluated against them.
 
    1. Consistency - Data values should not conflict with other values across data sets
    2. Accuracy - The should be no errors in the data
    3. Validity - The data should conform to a certain format
    4. Completeness - There should be no missing data
-   5. Timelines - The data should be up to date
+   5. Timeliness - The data should be up to date
    6. Uniqueness - There should be no duplicates
+   7. Relevance - The data should relate to our use case
 
 ## Data Endpoints
 
@@ -134,6 +136,16 @@ https://api.opendota.com/api/explorer
 This endpoint retrieves a large batch of data with the submission of arbitrary SQL queries to the database. SQL query can be used to filter for time stamps - making incremental loading of data easier, game mode - narrowing the search parameters to only ranked games of Dota. The data provided covers all our use case such as, winning side, timestamp, heroes used, game mode and rank tier. The number of ranked matches returned is almost always limited by the timeout duration of the request. Limit seems to be around 500,000 to 800,000 matches.
 
 For a single call, we are able to obtain up to 500,000+ matches of Dota2 that fulfils our use case. This should be ideal for our data needs.
+
+## Data Evaluation
+
+| Endpoint| Consistency | Accuracy | Validity | Completeness | Timeliness | Uniqueness | Relevance |
+| -------- | -------- | -------- | -------- | -------- | -------- | -------- | -------- |
+| Row 1, Col 1 | Row 1, Col 2 | Row 1, Col 3 | Row 1, Col 4 | Row 1, Col 5 | Row 1, Col 6 | Row 1, Col 7 | Row 1, Col 8 |
+| Row 2, Col 1 | Row 2, Col 2 | Row 2, Col 3 | Row 1, Col 4 | Row 1, Col 5 | Row 1, Col 6 | Row 1, Col 7 | Row 1, Col 8 |
+| Row 1, Col 1 | Row 1, Col 2 | Row 1, Col 3 | Row 1, Col 4 | Row 1, Col 5 | Row 1, Col 6 | Row 1, Col 7 | Row 1, Col 8 |
+| Row 1, Col 1 | Row 1, Col 2 | Row 1, Col 3 | Row 1, Col 4 | Row 1, Col 5 | Row 1, Col 6 | Row 1, Col 7 | Row 1, Col 8 |
+
 
 # Data Architecture
 
