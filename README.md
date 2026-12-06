@@ -21,7 +21,8 @@ Dashboard of an end-to-end pipeline from OpenDota API to streamlit.
   * [Bronze Layer -  Ingestion](#bronze-layer)
   * [Silver Layer - Cleaning and Validation](#silver-layer)
   * [Gold Layer - Modelling and Aggregation](#gold-layer)
-* [Dashboard Design](#dashboard-design)
+* [Dashboard and Analytics](#dashboard-and-analytics)
+  * [Trending Page](#trending-page)
 * [Orchestrating and Automating Pipelines](#Orchestrating-and-automating-pipeline)
 
 # Project Objective
@@ -439,9 +440,9 @@ Each record has a unique hero_id, rank_tier and timestamp. Making data retrieval
 
 We have created a Dataframe with our selected fields as mentioned above, readying it to be uploaded into a database.
 
-# Project Overview
+# Dashboard and Analytics
 
-### 1. Trending
+## Trending Page
 <img width="1542" height="808" alt="Trending1" src="https://github.com/user-attachments/assets/79c16fc6-1606-45e1-a070-b5c21627f124" />
 <img width="1545" height="870" alt="Trending2" src="https://github.com/user-attachments/assets/c69c0efa-a145-441b-8744-4b403e577e7f" />
 
@@ -457,7 +458,7 @@ Heroes have their performance gradient listed and separated into 3 categories:
   
   3. Low-Rank Specialists: decreased effectiveness as rank increases
 
-### 2. Hero Statistics
+## Hero Statistics
 
 <img width="1907" height="913" alt="dashboard-statistics" src="https://github.com/user-attachments/assets/c74a6ff2-d6c8-4666-81a1-219cad876514" />
 
@@ -465,7 +466,7 @@ Hero statistics page shows the statistics for all heroes in Dota2 based on the c
 
 Statistics provided are such as: Appearance rate, Win rate and Winrate Rankings.
 
-### 3. Cluster Diagram
+## Cluster Diagram
 
 <img width="1528" height="873" alt="Cluster1" src="https://github.com/user-attachments/assets/306d4c2f-98be-4659-8fa8-df3e8e524cca" />
 
