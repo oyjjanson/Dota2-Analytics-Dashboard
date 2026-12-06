@@ -444,7 +444,7 @@ Our database follows the OBT design as our analytical workload is aggregation he
 
 # Dashboard and Analytics
 
-The goal of our project is to be able to provide a weekly summary to the user on Dota 2, in-depth analysis and overview on the game throughout rank tiers and week.
+The goal of our project is to be able to provide a weekly summary to the user on Dota 2, in-depth analysis and an overview of the game throughout rank tiers and week.
 
 We will achieve this by providing 2 pages for users to navigate. 
    1. Landing Page - This will be a simple dashboard that gives players a overview of the meta in the past week
