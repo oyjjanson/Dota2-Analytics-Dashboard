@@ -1,4 +1,4 @@
-START_TIME_ = 1794096000 #Replace start time with date you would like to start!!!
+START_TIME_ = 1795910400 #Replace start time with date you would like to start!!!
 
 OFFSET = 24*60*60*7
 #1770336000

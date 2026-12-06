@@ -1,0 +1,108 @@
+Setup containers for airflow
+    Google: airflow docker compose
+    download docker-compose.yaml
+    add docker-compose.yaml file into folder wiht your project
+    in same dir as docker-compose.yaml file, create and add .env file containing variables:
+    AIRFLOW_IMAGE_NAME=apache/airflow:3.0.0
+    AIRFLOW_UID=50000
+
+    Open docker desktop (Login to account)
+
+    docker-compose up -d (Creates containers to help us use airflow)
+
+    http://localhost:8080
+
+    user/pass = airflow
+
+    "docker-compose down" to shut down
+
+
+Only CMD prompt
+    CMD prompt:
+        cd C:\Users\irlyh\Documents\Dota2API
+        docker compose up -d
+    URL:
+        http://localhost:8080
+    Wait for scheduled execution or trigger manually
+    docker compose down
+
+Open docker desktop
+goto containers and start my proj container
+http://localhost:8080
+Goto DAGs
+toggle DAG
+
+1. Installing dependancies
+    rebuild docker image and install dependancies (create requirements.txt)
+    docker compose up -d --build
+
+docker compose build --no-cache whenever dependencies change, remove --no-cache on subsquent builds
+
+2. Internal server error (localhost:8080)
+    clear cookies and site data for localhost on browser
+    or use private browsing
+
+3. ModuleNotFoundError inside Docker
+    Local Python environment and Docker container have separate Python environments.
+    Add the missing package to requirements.txt
+    Create dockerfile containing:
+        FROM apache/airflow:3.3.2 (optional, for air flow)
+
+        COPY requirements.txt /requirements.txt
+
+        RUN pip install --no-cache-dir \
+            "apache-airflow==${AIRFLOW_VERSION}" \
+            -r /requirements.txt
+
+    docker compose up -d --build
+
+    requirements.txt, Dockerfile, base docker image ver requires rebuild
+
+4. Airflow version mismatch between Dockerfile, YAML and .env
+    YAML: change x-airflow-common as shown below
+    x-airflow-common:
+        &airflow-common
+        build: .
+        image: ${AIRFLOW_IMAGE_NAME:-apache/airflow:3.3.2}
+    
+    .env:
+    AIRFLOW_IMAGE_NAME=apache/airflow:3.3.2
+
+    dockerfile:
+    FROM apache/airflow:3.3.2
+
+    docker compose down
+    docker compose up -d --build
+
+5. Docker Compose FERNET_KEY warning
+    python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"
+    FERNET_KEY=your_generated_key_here (DO NOT UPOLOAD TO GITHUB)
+
+6. Python module import errors inside Airflow
+    volumes:
+    - ${AIRFLOW_PROJ_DIR:-.}:/opt/airflow/project
+
+    In DAG python file add:
+    import sys
+
+    sys.path.append("/opt/airflow/project")
+
+    from main import main
+
+7. Docker command cheatsheet
+
+docker compose up -d	Start containers in background
+docker compose up -d --build	Rebuild images if needed and start containers
+docker compose down	Stop and remove containers and networks
+docker compose ps	Check container status
+docker compose logs -f	Follow container logs
+docker compose logs airflow-apiserver --tail=100	View recent API server logs
+docker compose build --no-cache	Force rebuild without cached build layers
+docker compose config	Display resolved Compose configuration
+
+8. Debugging workflow
+docker compose ps
+docker compose logs airflow-apiserver --tail=100
+Identify issues
+rebuild only when necessary
+docker compose ps   Verify
