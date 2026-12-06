@@ -24,7 +24,10 @@ Data engineering project of an end-to-end pipleline from OpenDota API to a Strea
   * [Landing Page](#landing-page)
   * [Cluster Diagram Page](#cluster-diagram-page)
   * [Hero Statistics Page](#hero-statistics-page)
-* [Orchestrating and Automating Pipelines](#Orchestrating-and-automating-pipeline)
+* [Orchestrating and Automating Pipeline](#Orchestrating-and-automating-pipeline)
+  * [Historical Ingest](#historical-ingest)
+  * [Weekly Ingest](#weekly-ingest)
+  * [Clear Database](#clear-database)
 
 # Project Objective
 Dota 2 Weekly is aimed at building an exploratory analytics platform that investigates hero popularity, performance and behavioural patterns across different skill brackets using statistical analysis and machine learning.
@@ -489,6 +492,25 @@ Hero statistics page shows the statistics for all heroes in Dota2 for the select
 Statistics provided are such as: Appearance rate, win rate and win rate Rankings. This gives users a place to review and download data that this project is built on.
 
 Page has rank and week as a filter.
+
+# Orchestrating and Automating Pipeline
+
+Pipeline architecture is quite straightforward, bronze layer ingests data from one endpoint and it is cleaned and modelled into one large table to be uploaded onto a database. Our data has to be ingested weekly as our project is meant to give weekly overviews on the game state.
+
+We shall be using a scheduled trigger weekly using Airflow for scheduling and orchestration.
+
+To ensure that data collected is the week after any available data on the database, we would need to check for an existence of data records on our database and start our data collection form the latest timestamp available.
+
+This project will have 3 Jobs/DAGs we can run:
+   1. Historical Ingest - This provides a list of the latest past 4 Saturdays at 00:00 and ingests data from the earliest Satuday in the list. The Historical ingest should only be done after "Clear Database" job(an empty database)
+   2. Weekly Ingest - This is the main way we ingest data after having at least one set of weekly data on the database
+   3. Clear Database - This truncates the entire database while preserving roles of tables/schemas on database
+
+## Historical Ingest
+
+## Weekly Ingest
+
+## Clear Database
 
 ## System Architecture Diagram
 
