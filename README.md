@@ -15,7 +15,6 @@ Dashboard of an end-to-end pipeline from OpenDota API to streamlit.
 * [Data Source and Requirements](#data-source-and-requirements)
   * [Data Source](#data-source)
   * [Data Requirements](#data-requirements)
-  * [Data Quality](#data-quality)
   * [Data Endpoints](#data-endpoints)
   * [Data Evaluation](#data-evaluation)
 * [Data Architecture](#data-architecture)
@@ -91,18 +90,6 @@ With these fields, aggregated data will be sufficiently historical, consistent a
 
 This will result in reliable match-level data that can be transformed into hero-level statistics.
 
-## Data Quality
-
-Data quality ingested shall be assessed by DAMA's (International organisation for enterprise data management) standard to serve as a baseline. In addition to the mentioned standards, we will add relevance for good measure. Endpoints we mention will be evaluated against them.
-
-   1. Consistency - Data values should not conflict with other values across data sets
-   2. Accuracy - The should be no errors in the data
-   3. Validity - The data should conform to a certain format
-   4. Completeness - There should be no missing data
-   5. Timeliness - The data should be up to date
-   6. Uniqueness - There should be no duplicates
-   7. Relevance - The data should relate to our use case
-
 ## Data Endpoints
 
 OpenDota API provides multiple endpoints that could be used to obtain the data that we desire. Image below showcases the OpenDota API documentation that feature endpoints we may use to fulfil our data requirements.
@@ -137,14 +124,25 @@ This endpoint retrieves a large batch of data with the submission of arbitrary S
 
 For a single call, we are able to obtain up to 500,000+ matches of Dota2 that fulfils our use case. This should be ideal for our data needs.
 
-## Data Evaluation
+## Data Quality and Evaluation
+
+Data quality ingested shall be assessed by DAMA's (International organisation for enterprise data management) standard to serve as a baseline. In addition to the mentioned standards, we will add relevance for good measure. Endpoints we mention will be evaluated against them.
+
+   1. Consistency - Data values should not conflict with other values across data sets
+   2. Accuracy - The should be no errors in the data (Handled in medallion layer)
+   3. Validity - The data should conform to a certain format (Handled in medallion layer)
+   4. Completeness - There should be no missing data
+   5. Timeliness - The data should be up to date (Handled in orchestration)
+   6. Uniqueness - There should be no duplicates (Handled in medallion layer)
+   7. Relevance - The data should relate to our use case
 
 | Endpoint | Consistency | Accuracy | Validity | Completeness | Timeliness | Uniqueness | Relevance | Ingest |
 | -------- | -------- | -------- | -------- | -------- | -------- | -------- | -------- | -------- |
-| Match ID | Row 1, Col 2 | Row 1, Col 3 | Row 1, Col 4 | Row 1, Col 5 | Row 1, Col 6 | Row 1, Col 7 | Row 1, Col 8 | Row 1, Col 9 |
-| Pro Matches | Row 2, Col 2 | Row 2, Col 3 | Row 1, Col 4 | Row 1, Col 5 | Row 1, Col 6 | Row 1, Col 7 | Row 1, Col 8 | Row 1, Col 9 |
-| Public Matches | Row 1, Col 2 | Row 1, Col 3 | Row 1, Col 4 | Row 1, Col 5 | Row 1, Col 6 | Row 1, Col 7 | Row 1, Col 8 | Row 1, Col 9 |
-| Explorer |  | Row 1, Col 3 | :white_check_mark: | :white_check_mark: | Row 1, Col 6 | Row 1, Col 7 | :white_check_mark: | :white_check_mark: |
+| Match ID | Row 1, Col 1 | Row 1, Col 2 | Row 1, Col 3 | Row 1, Col 4 | Row 1, Col 5 | Row 1, Col 6 | Row 1, Col 7 | Row 1, Col 8 |
+| Pro Matches | Row 1, Col 1 | Row 1, Col 2 | Row 1, Col 3 | Row 1, Col 4 | Row 1, Col 5 | Row 1, Col 6 | Row 1, Col 7 | Row 1, Col 8 |
+| Public Matches | Row 1, Col 1 | Row 1, Col 2 | Row 1, Col 3 | Row 1, Col 4 | Row 1, Col 5 | Row 1, Col 6 | Row 1, Col 7 | Row 1, Col 8 |
+| Explorer | :white_check_mark: | Row 1, Col 2 | Row 1, Col 3 | :white_check_mark: | Row 1, Col 5 | Row 1, Col 6 | :white_check_mark: | :white_check_mark: |
+
 
 
 # Data Architecture
