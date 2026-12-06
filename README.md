@@ -497,9 +497,9 @@ Page has rank and week as a filter.
 
 Pipeline architecture is quite straightforward, bronze layer ingests data from one endpoint and it is cleaned and modelled into one large table to be uploaded onto a database. Our data has to be ingested weekly as our project is meant to give weekly overviews on the game state.
 
-We shall be using a scheduled trigger weekly using Airflow for scheduling and orchestration.
+We shall be using a weekly scheduled trigger on Airflow for scheduling and orchestration.
 
-To ensure that data collected is the week after any available data on the database, we would need to check for an existence of data records on our database and start our data collection form the latest timestamp available.
+We will be checking for an existence of data records on our database and start our data collection form the latest timestamp available. This ensures that data ingested will start from the week after our latest timestamp in our database, thus continuing our weekly data ingestion.
 
 This project will have 3 Jobs/DAGs we can run:
    1. Historical Ingest - This provides a list of the latest past 4 Saturdays at 00:00 and ingests data from the earliest Satuday in the list. The Historical ingest should only be done after "Clear Database" job(an empty database)
