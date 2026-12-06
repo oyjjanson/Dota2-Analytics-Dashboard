@@ -1,10 +1,10 @@
 # Dota2-Analytics-Dashboard
-Dashboard of an end-to-end pipeline from OpenDota API to streamlit.
-- Developed an automated ETL pipeline integrating OpenDota API data using Python and Pandas.
-- Implemented Apache Airflow DAGs to orchestrate scheduled data extraction, transformation and database updates.
-- Containerised workflow orchestration using Docker.
-- Integrated PostgreSQL (Neon) with Streamlit to deliver interactive analytical dashboards.
-- Implemented data validation, error handling and automated database updates.
+Data engineering project of an end-to-end pipleline from OpenDota API to a Streamlit dashboard
+- Developed an automated ETL pipeline integrating OpenDota API data using Python and Pandas
+- Implemented data validation, error handling and automated database updates
+- Integrated PostgreSQL (Neon) with Streamlit to deliver interactive analytical dashboards
+- Implemented Apache Airflow DAGs to orchestrate scheduled data extraction, transformation and database updates
+- Containerised workflow orchestration using Docker
 
 # Table of Contents
 * [Project Objective](#project-objective)
