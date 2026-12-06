@@ -18,10 +18,9 @@ Dashboard of an end-to-end pipeline from OpenDota API to streamlit.
   * [Data Endpoints](#data-endpoints)
   * [Data Evaluation](#data-evaluation)
 * [Data Architecture](#data-architecture)
-  * [Bronze Layer](#bronze-layer)
-  * [Silver Layer](#silver-layer)
-  * [Gold Layer](#gold-layer)
-* [Data Modelling](#data-modelling)
+  * [Bronze Layer -  Ingestion](#bronze-layer)
+  * [Silver Layer - Cleaning and Validation](#silver-layer)
+  * [Gold Layer - Modelling and Aggregation](#gold-layer)
 * [Dashboard Design](#dashboard-design)
 * [Orchestrating and Automating Pipelines](#Orchestrating-and-automating-pipeline)
 
