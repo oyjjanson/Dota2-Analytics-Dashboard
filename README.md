@@ -363,7 +363,6 @@ Code below has been divided into 2 iterations.
    1. First part iterates through upstream data to count total appearances and total wins of all heroes for each rank tier.
    2. Second part iterates through the tiers to calculate each appearance rate and win rate of all heroes for each rank tier.
 
-
 ```python
 def win_rate_count(df):
     #TRANSFORMATION
@@ -438,9 +437,17 @@ Logs shown below are an example of its output:
 
 Each record has a unique hero_id, rank_tier and timestamp. Making data retrieval easy for our use case of dash-boarding/analysis.
 
-We have created a Dataframe with our selected fields as mentioned above, readying it to be uploaded into a database.
+We have created a Dataframe with our selected fields as mentioned above, readying it to be uploaded into a database. 
+
+Our database follows the OBT design as our analytical workload is aggregation heavy, read-oriented and focused on hero performance across rank tiers and weeks.
 
 # Dashboard and Analytics
+
+The goal of our project is to be able to provide a weekly summary to the user on Dota 2, in-depth analysis and overview on the game throughout rank tiers and week.
+
+We will achieve this by providing 2 pages for users to navigate. 
+   1. Landing Page - This will be a simple dashboard that gives players a overview of the meta in the past week
+   2. Cluster diagram Page - This will place all heroes on a cluster diagram of win rate to appearance rate
 
 ## Trending Page
 <img width="1542" height="808" alt="Trending1" src="https://github.com/user-attachments/assets/79c16fc6-1606-45e1-a070-b5c21627f124" />
