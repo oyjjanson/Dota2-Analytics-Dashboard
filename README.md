@@ -144,7 +144,7 @@ For a single call, we are able to obtain up to 500,000+ matches of Dota2 that fu
 | Match ID | Row 1, Col 2 | Row 1, Col 3 | Row 1, Col 4 | Row 1, Col 5 | Row 1, Col 6 | Row 1, Col 7 | Row 1, Col 8 | Row 1, Col 9 |
 | Pro Matches | Row 2, Col 2 | Row 2, Col 3 | Row 1, Col 4 | Row 1, Col 5 | Row 1, Col 6 | Row 1, Col 7 | Row 1, Col 8 | Row 1, Col 9 |
 | Public Matches | Row 1, Col 2 | Row 1, Col 3 | Row 1, Col 4 | Row 1, Col 5 | Row 1, Col 6 | Row 1, Col 7 | Row 1, Col 8 | Row 1, Col 9 |
-| Explorer | :white_check_mark: | Row 1, Col 3 | :white_check_mark: | :white_check_mark: | Row 1, Col 6 | Row 1, Col 7 | :white_check_mark: | :white_check_mark: |
+| Explorer |   | Row 1, Col 3 | :white_check_mark: | :white_check_mark: | Row 1, Col 6 | Row 1, Col 7 | :white_check_mark: | :white_check_mark: |
 
 
 # Data Architecture
