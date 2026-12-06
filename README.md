@@ -15,6 +15,7 @@ Dashboard of an end-to-end pipeline from OpenDota API to streamlit.
 * [Data Source and Requirements](#data-source-and-requirements)
   * [Data Source](#data-source)
   * [Data Requirements](#data-requirements)
+  * [Data Quality](#data-quality)
   * [Data Endpoints](#data-endpoints)
 * [Data Architecture](#data-architecture)
   * [Bronze Layer](#bronze-layer)
@@ -88,6 +89,17 @@ Ideal dataset should contain the following:
 With these fields, aggregated data will be sufficiently historical, consistent and structured to support downstream analysis.
 
 This will result in reliable match-level data that can be transformed into hero-level statistics.
+
+## Data Quality
+
+Data quality ingested shall be assessed by DAMA's (International organisation for enterprise data management) standard to serve as a baseline.
+
+   1. Consistency - Data values should not conflict with other values across data sets
+   2. Accuracy - The should be no errors in the data
+   3. Validity - The data should conform to a certain format
+   4. Completeness - There should be no missing data
+   5. Timelines - The data should be up to date
+   6. Uniqueness - There should be no duplicates
 
 ## Data Endpoints
 
