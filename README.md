@@ -22,7 +22,8 @@ Dashboard of an end-to-end pipeline from OpenDota API to streamlit.
   * [Silver Layer - Cleaning and Validation](#silver-layer)
   * [Gold Layer - Modelling and Aggregation](#gold-layer)
 * [Dashboard and Analytics](#dashboard-and-analytics)
-  * [Trending Page](#trending-page)
+  * [Landing Page](#landing-page)
+  * [Cluster Diagram Page](#cluster-diagram-page)
 * [Orchestrating and Automating Pipelines](#Orchestrating-and-automating-pipeline)
 
 # Project Objective
@@ -449,7 +450,7 @@ We will achieve this by providing 2 pages for users to navigate.
    1. Landing Page - This will be a simple dashboard that gives players a overview of the meta in the past week
    2. Cluster diagram Page - This will place all heroes on a cluster diagram of win rate to appearance rate
 
-## Trending Page
+## Landing Page
 <img width="1542" height="808" alt="Trending1" src="https://github.com/user-attachments/assets/79c16fc6-1606-45e1-a070-b5c21627f124" />
 <img width="1545" height="870" alt="Trending2" src="https://github.com/user-attachments/assets/c69c0efa-a145-441b-8744-4b403e577e7f" />
 
@@ -465,15 +466,7 @@ Heroes have their performance gradient listed and separated into 3 categories:
   
   3. Low-Rank Specialists: decreased effectiveness as rank increases
 
-## Hero Statistics
-
-<img width="1907" height="913" alt="dashboard-statistics" src="https://github.com/user-attachments/assets/c74a6ff2-d6c8-4666-81a1-219cad876514" />
-
-Hero statistics page shows the statistics for all heroes in Dota2 based on the current/selected week that can be changed using the drop-down box on the right.
-
-Statistics provided are such as: Appearance rate, Win rate and Winrate Rankings.
-
-## Cluster Diagram
+## Cluster Diagram Page
 
 <img width="1528" height="873" alt="Cluster1" src="https://github.com/user-attachments/assets/306d4c2f-98be-4659-8fa8-df3e8e524cca" />
 
@@ -484,6 +477,14 @@ Heroes' statistics are displayed with win/appearance rates presented relative to
 Heroes are group into clusters using K-means algorithm and labelled accordingly. This gives the players perspective of the current meta depending on the grouped heroes and their current badges given. Interesting dynamics can be uncovered from toggling through filters and looking at the badges. 
 
 One such example would be having the "Niche" cluster labelled as "Highest win rate" while having the "Meta" cluster labelled as "Highest appearance rate" mostly being a phenomena in high ranked games. This can be seen as Niche heroes having more of an impact as rank increases. (Niche heroes benefit in higher ranks)
+
+## Hero Statistics
+
+<img width="1907" height="913" alt="dashboard-statistics" src="https://github.com/user-attachments/assets/c74a6ff2-d6c8-4666-81a1-219cad876514" />
+
+Hero statistics page shows the statistics for all heroes in Dota2 based on the current/selected week that can be changed using the drop-down box on the right.
+
+Statistics provided are such as: Appearance rate, Win rate and Winrate Rankings.
 
 ## System Architecture Diagram
 
