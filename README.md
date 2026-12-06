@@ -23,6 +23,7 @@ Data engineering project of an end-to-end pipleline from OpenDota API to a Strea
 * [Dashboard and Analytics](#dashboard-and-analytics)
   * [Landing Page](#landing-page)
   * [Cluster Diagram Page](#cluster-diagram-page)
+  * [Hero Statistics Page](#hero-statistics-page)
 * [Orchestrating and Automating Pipelines](#Orchestrating-and-automating-pipeline)
 
 # Project Objective
@@ -479,13 +480,15 @@ One such example would be having the "Niche" cluster labelled as "Highest win ra
 
 Page has rank and week as a filter.
 
-## Hero Statistics
+## Hero Statistics Page
 
-<img width="1907" height="913" alt="dashboard-statistics" src="https://github.com/user-attachments/assets/c74a6ff2-d6c8-4666-81a1-219cad876514" />
+<img width="1660" height="913" alt="app_herostats" src="https://github.com/user-attachments/assets/53e2d89c-aa91-43ed-9887-b293204f6ab0" />
 
-Hero statistics page shows the statistics for all heroes in Dota2 based on the current/selected week that can be changed using the drop-down box on the right.
+Hero statistics page shows the statistics for all heroes in Dota2 for the selected week.
 
-Statistics provided are such as: Appearance rate, Win rate and Winrate Rankings.
+Statistics provided are such as: Appearance rate, win rate and win rate Rankings. This gives users a place to review and download data that this project is built on.
+
+Page has rank and week as a filter.
 
 ## System Architecture Diagram
 
