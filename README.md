@@ -506,6 +506,8 @@ This project will have 3 Jobs/DAGs we can run:
    2. Weekly Ingest - This is the main way we ingest data after having at least one set of weekly data on the database
    3. Clear Database - This truncates the entire database while preserving roles of tables/schemas on database
 
+<img width="1914" height="536" alt="airflow_dags" src="https://github.com/user-attachments/assets/a2aa0d66-b7f5-409c-bb19-7504e0824489" />
+
 ## Historical Ingest
 
 ## Weekly Ingest
