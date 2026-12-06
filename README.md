@@ -115,7 +115,7 @@ https://api.opendota.com/api/publicMatches
 
 This endpoint retrieves a random sample of 100 match records with a match_id or specified parameter value below the provided threshold, other parameters include a min_rank and max_rank that filters specifically for ranked matches within those numbers. The information provided covers all of our use case such as, winning side, timestamp, heroes used, game mode and rank tier.
 
-For a single call, we are able to obtain 100 randomly sampled matches of public matches. Despite satisfying most of our data requirements, this endpoint supplies incomplete data as we would like to aggregate over a all of the matches played by the player based rather than a random 100.
+For a single call, we are able to obtain 100 randomly sampled matches of public matches. Despite satisfying most of our data requirements, this endpoint supplies incomplete data as we would like to aggregate over a all of the matches played by the player based rather than a random 100. Randomly sampling data of 100 per batch would dontain missing data and a chance of duplicates.
 
 **Endpoint 4: Explorer**
 https://api.opendota.com/api/explorer
@@ -124,7 +124,7 @@ This endpoint retrieves a large batch of data with the submission of arbitrary S
 
 For a single call, we are able to obtain up to 500,000+ matches of Dota2 that fulfils our use case. This should be ideal for our data needs.
 
-## Data Quality and Evaluation
+## Data Evaluation
 
 Data quality ingested shall be assessed by DAMA's (International organisation for enterprise data management) standard to serve as a baseline. In addition to the mentioned standards, we will add relevance for good measure. Endpoints we mention will be evaluated against them.
 
@@ -140,7 +140,7 @@ Data quality ingested shall be assessed by DAMA's (International organisation fo
 | -------- | -------- | -------- | -------- | -------- | -------- | -------- | -------- | -------- |
 | Match ID | Row 1, Col 1 | Row 1, Col 2 | Row 1, Col 3 | Row 1, Col 4 | Row 1, Col 5 | Row 1, Col 6 | Row 1, Col 7 | Row 1, Col 8 |
 | Pro Matches | Row 1, Col 1 | Row 1, Col 2 | Row 1, Col 3 | Row 1, Col 4 | Row 1, Col 5 | Row 1, Col 6 | Row 1, Col 7 | Row 1, Col 8 |
-| Public Matches | Row 1, Col 1 | Row 1, Col 2 | Row 1, Col 3 | Row 1, Col 4 | Row 1, Col 5 | Row 1, Col 6 | Row 1, Col 7 | Row 1, Col 8 |
+| Public Matches | :x: | Row 1, Col 2 | Row 1, Col 3 | :x: | Row 1, Col 5 | Row 1, Col 6 | :x: | :x: |
 | Explorer | :white_check_mark: | Row 1, Col 2 | Row 1, Col 3 | :white_check_mark: | Row 1, Col 5 | Row 1, Col 6 | :white_check_mark: | :white_check_mark: |
 
 
