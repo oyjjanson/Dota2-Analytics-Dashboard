@@ -126,7 +126,7 @@ For a single call, we are able to obtain up to 500,000+ matches of Dota2 that fu
 
 ## Data Evaluation
 
-Data quality ingested shall be assessed by DAMA's (International organisation for enterprise data management) standard to serve as a baseline. In addition to the mentioned standards, we will add relevance for good measure. Endpoints we mention will be evaluated against them.
+Data quality of ingested data shall be assessed by DAMA's (International organisation for enterprise data management) standard to serve as a baseline. In addition to the mentioned standards, we will add relevance for good measure. Endpoints we mention will be evaluated against them.
 
    1. Consistency - Data values should not conflict with other values across data sets
    2. Accuracy - The should be no errors in the data (Handled in medallion layer)
@@ -142,8 +142,6 @@ Data quality ingested shall be assessed by DAMA's (International organisation fo
 | Pro Matches | :white_check_mark: |  |  | :white_check_mark: |  |  | :x: | :x: |
 | Public Matches | :white_check_mark: |  |  | :x: |  |  | :white_check_mark: | :x: |
 | Explorer | :white_check_mark: |  |  | :white_check_mark: |  |  | :white_check_mark: | :white_check_mark: |
-
-
 
 # Data Architecture
 
@@ -345,6 +343,22 @@ Data has been cleaned for downstream layer for further processing of data while 
 We will continue to refrain from uploading any kind of data from the silver layer as there is still 3 million entries of data that we would not like to store as-is.
 
 ## Gold Layer
+
+Data modelling and aggregation happens on this layer for this project. 
+
+Our output data must be sufficient for our use case, this would mean we are unable to aggregate over ranks and weeks too soon as our output data would require to have these fields separate for filtering/comparison. This would require an additional column to identify our data as it is being modelled.
+
+Our set of fields to store our data is as follows:
+   1. hero_id - This would be the hero id that has been given to the unique heroes in the game (integer)
+   2. rank_tier - Ranking of players according to average matchmaking rating (integer)
+   3. appearances - Total appearances of a hero (ingeter)
+   4. appearance_rate - Percentage rate of appearance of a hero (float)
+   5. wins - Total wins of a hero (integer)
+   6. win_rate - Percentage win rate of a hero (float)
+   7. localized_name - Name of hero based on id (string)
+   8. timestamp - Time of last Saturday at 00:00 of data ingestion (integer)
+
+
 
 # Project Overview
 
