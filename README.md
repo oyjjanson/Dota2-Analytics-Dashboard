@@ -435,7 +435,7 @@ Logs shown below are an example of its output:
 
 <img width="1227" height="787" alt="logs_gold1" src="https://github.com/user-attachments/assets/12f18b19-bf9a-44ea-9a49-0bd422b1df91" />
 
-Each record has a unique hero_id, rank_tier and timestamp. Making data retrieval easy for out use case for dash-boarding/analysis.
+Each record has a unique hero_id, rank_tier and timestamp. Making data retrieval easy for our use case of dash-boarding/analysis.
 
 We have created a Dataframe with our selected fields as mentioned above, readying it to be uploaded into a database.
 
