@@ -454,9 +454,9 @@ We will achieve this by providing 2 pages for users to navigate.
 <img width="1542" height="808" alt="Trending1" src="https://github.com/user-attachments/assets/79c16fc6-1606-45e1-a070-b5c21627f124" />
 <img width="1545" height="870" alt="Trending2" src="https://github.com/user-attachments/assets/c69c0efa-a145-441b-8744-4b403e577e7f" />
 
-Trending page shows top 5 heroes of each rank and compared them throughout their ranks.
+Trending page shows top 5 heroes of each rank by win rate. This gives users an overview of the top performing heroes in the past week.
 
-Win rates are compared across rank tiers to show how they perform throughout. This gives players insight as to which heroes have an increase/decrease effectiveness as rank increases. 
+Furthermore, a graph shows all mentioned heroes above how they perform throughout the ranks. This gives players insight as to which heroes have an increase/decrease effectiveness as rank increases. 
 
 Heroes have their performance gradient listed and separated into 3 categories:
 
@@ -465,6 +465,8 @@ Heroes have their performance gradient listed and separated into 3 categories:
   2. Rank-Consistent: consistent effectiveness as rank increases
   
   3. Low-Rank Specialists: decreased effectiveness as rank increases
+
+As this page already categorises data based on rank, page has week as the only filter.
 
 ## Cluster Diagram Page
 
@@ -477,6 +479,8 @@ Heroes' statistics are displayed with win/appearance rates presented relative to
 Heroes are group into clusters using K-means algorithm and labelled accordingly. This gives the players perspective of the current meta depending on the grouped heroes and their current badges given. Interesting dynamics can be uncovered from toggling through filters and looking at the badges. 
 
 One such example would be having the "Niche" cluster labelled as "Highest win rate" while having the "Meta" cluster labelled as "Highest appearance rate" mostly being a phenomena in high ranked games. This can be seen as Niche heroes having more of an impact as rank increases. (Niche heroes benefit in higher ranks)
+
+Page has rank and week as a filter.
 
 ## Hero Statistics
 
