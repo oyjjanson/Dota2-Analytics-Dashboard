@@ -138,10 +138,10 @@ Data quality ingested shall be assessed by DAMA's (International organisation fo
 
 | Endpoint | Consistency | Accuracy | Validity | Completeness | Timeliness | Uniqueness | Relevance | Ingest |
 | -------- | -------- | -------- | -------- | -------- | -------- | -------- | -------- | -------- |
-| Match ID | :white_check_mark: | Row 1, Col 2 | Row 1, Col 3 | :white_check_mark: | Row 1, Col 5 | Row 1, Col 6 | :white_check_mark: | :x: |
-| Pro Matches | :white_check_mark: | Row 1, Col 2 | Row 1, Col 3 | :white_check_mark: | Row 1, Col 5 | Row 1, Col 6 | :x: | :x: |
-| Public Matches | :white_check_mark: | Row 1, Col 2 | Row 1, Col 3 | :x: | Row 1, Col 5 | Row 1, Col 6 | :white_check_mark: | :x: |
-| Explorer | :white_check_mark: | Row 1, Col 2 | Row 1, Col 3 | :white_check_mark: | Row 1, Col 5 | Row 1, Col 6 | :white_check_mark: | :white_check_mark: |
+| Match ID | :white_check_mark: |  |  | :white_check_mark: |  |  | :white_check_mark: | :x: |
+| Pro Matches | :white_check_mark: |  |  | :white_check_mark: |  |  | :x: | :x: |
+| Public Matches | :white_check_mark: |  |  | :x: |  |  | :white_check_mark: | :x: |
+| Explorer | :white_check_mark: |  |  | :white_check_mark: |  |  | :white_check_mark: | :white_check_mark: |
 
 
 
