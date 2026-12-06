@@ -13,7 +13,6 @@ Data engineering project of an end-to-end pipleline from OpenDota API to a Strea
   * [STRATZ](#2-stratz)
   * [Conclusion](#conclusion) 
 * [Data Source and Requirements](#data-source-and-requirements)
-  * [Data Source](#data-source)
   * [Data Requirements](#data-requirements)
   * [Data Endpoints](#data-endpoints)
   * [Data Evaluation](#data-evaluation)
@@ -61,8 +60,6 @@ Lacks analysis on how the entire player base performs.
 Mentioned platforms provide extensive Dota 2 statistics and analytical tools mostly for a single player but lack visualisations for how the spectrum of players perform. However, this project implements custom analytical methodology, such as performance gradients and hero clustering to investigate hero performance and trends across the player base.
 
 # Data Source and Requirements
-
-## Data Source
 
 Project uses OpenDota API as its data source. It is a REST-based API that provides Dota2 match data, player statistics and hero analytics. It is able to provide raw match-level statistical data that can be used to build the analytical features we want. The OpenDota API has a free tier and a paid tier, the free tier's mean feature is that it has a call limit of 3000 calls/day and 60 calls/min. This will be sufficient for our use case as it has features that allows us to use 1 call for a batch of 500,000+ matches to be aggregated making it extremely call-efficient.
 
