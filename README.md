@@ -357,7 +357,73 @@ Our set of fields to store our data is as follows:
    7. localized_name - Name of hero based on id (string)
    8. timestamp - Time of last Saturday at 00:00 of data ingestion (integer)
 
+```python
+def win_rate_count(df):
+    #TRANSFORMATION
 
+
+    # 1. Count hero appearances across both teams
+    tier_hero_counts = defaultdict(Counter)
+    tier_win_counts = defaultdict(Counter)
+
+    for avg_rank_tier, radiant_team, dire_team, radiant_win in df[
+        ["avg_rank_tier", "radiant_team", "dire_team", "radiant_win"]
+    ].itertuples(index=False, name=None):
+
+        tier = avg_rank_tier//10
+        
+        # Count all appearances
+        tier_hero_counts[tier].update(radiant_team)
+        tier_hero_counts[tier].update(dire_team)
+        
+        #hero_counts.update(radiant_team)
+        #hero_counts.update(dire_team)
+
+        # Count winning heroes
+        if radiant_win:
+            tier_win_counts[tier].update(radiant_team)
+        else:
+            tier_win_counts[tier].update(dire_team)
+
+
+    # Generate hero statistics
+    hero_data = []
+    print(len(tier_hero_counts))
+    for tier in range(len(tier_hero_counts)+1):
+
+        appearances = tier_hero_counts[tier]
+        wins = tier_win_counts[tier]
+
+        total_tier_appearances = sum(appearances.values())
+
+        for hero_id, appearances in appearances.items():
+
+            hero_wins = wins.get(hero_id, 0)
+
+            hero_data.append({
+                "hero_id": hero_id,
+                "rank_tier": tier,
+                "appearances": appearances,
+                "appearance_rate": (appearances / total_tier_appearances) * 100 * 10,
+                "wins": hero_wins,
+                "win_rate": (hero_wins / appearances) * 100
+            })
+
+    # Create DataFrame
+    hero_stats = pd.DataFrame(hero_data)
+
+    # Sort results
+    hero_stats = hero_stats.sort_values(
+        by=["win_rate", "appearance_rate"],
+        ascending=[False, False]
+    ).reset_index(drop=True)
+
+    print(hero_stats.head(50))
+    print(hero_stats["appearance_rate"].sum())
+    print(len(hero_stats))
+
+    return hero_stats
+```
 
 # Project Overview
 
