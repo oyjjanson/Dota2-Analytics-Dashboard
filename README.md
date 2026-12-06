@@ -514,11 +514,11 @@ This project will have 3 Jobs/DAGs we can run:
 
 ## Clear Database
 
-## System Architecture Diagram
+# System Architecture Diagram
 
 <img width="776" height="483" alt="System Architecure2" src="https://github.com/user-attachments/assets/60e5db44-381c-4dbb-9428-3a20b78bb4b2" />
 
-## Technology Used
+# Technology Used
 Python/Pandas
 
 PostgreSQL/Neon
