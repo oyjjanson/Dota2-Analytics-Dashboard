@@ -73,7 +73,7 @@ Other viable data source options include: STRATZ API and Steam Web API.
 
 ## Data Requirements
 
-Given our previous conclusion on data we require, our output data must be able to support:
+Given our previous conclusion on our use case, output data must be able to support:
  1. Hero performance analysis across different skill brackets
  2. Filtering by rank - Allows user/owner to filter/analyse hero statistics by rank
  3. Filtering by week - Allows user/owner to filter/analyse hero statistics by week
@@ -145,19 +145,21 @@ Data quality of ingested data shall be assessed by DAMA's (International organis
 | Public Matches | :white_check_mark: |  |  | :x: |  |  | :white_check_mark: | :x: |
 | Explorer | :white_check_mark: |  |  | :white_check_mark: |  |  | :white_check_mark: | :white_check_mark: |
 
+From the table above, the 2 most likely endpoints we may use would be Match ID and Explorer. Match ID contains all of the appropriate fields we want. However, 1 call would only output 1 match which would exceed our call limit easily as number of matches we would be in the hundreds of thousands. The Explorer endpoint is selected as it is able to output a day's worth of filtered matches reliably at the expense of a single call while fulfilling all other standards.
+
 # Data Architecture
 
 Data will be organised using the medallion architecture.
 
-   1. Bronze Layer: This layer will ingest data from the Endpoint 4 as listed in the previous section.
-   2. Silver Layer: This layer will function as the transformation layer. Data will be cleaned and validated for used in our data downstream needs.
-   3. Gold Layer: This layer will aggregates hero performance statistics such as appearance/win rates. Data is aggregated across individual rank tiers to support comparative performance analysis across different skill brackets.
+   1. Bronze Layer: This layer will ingest data from the Explorer endpoint as listed in the previous section.
+   2. Silver Layer: This layer will function as the transformation layer. Data will be cleaned and validated for use in our  downstream data needs.
+   3. Gold Layer: This layer will aggregate hero performance statistics such as appearances/wins and appearance rate/win rate. Data is aggregated across individual rank tiers to support comparative performance analysis across different skill brackets.
 
 The resulting dataset is stored as an analytical table that serves as the primary data source for the Streamlit dashboard's analytics.
 
 Ingesting data will be done using Endpoint #4. We will be ingesting 7 times for each day of the week, every week to obtain data on past week's performance.
 
-Using filters that follows, we will be ingesting approximately 500,000+ records of matches per call.
+Using filters that follows, we will be ingesting approximately 500,000+ records of matches per call for a total of 7 calls.
 
    1. Within provided timestamp - Ensuring no repeated records
    2. Lobby type is "all pick"
@@ -167,7 +169,7 @@ Using filters that follows, we will be ingesting approximately 500,000+ records 
 
 This layer will cover ingestion of data from selected endpoint.
 
-It should be noted that an error handling feature has been added to the retrieval function to handle transient errors that are rectified upon retries. A retry logic and check-pointing feature has also been added to the function to create a more robust from of data retrieval. The implemented retry logic and check-pointing ensures smooth handling of transient errors without losing previously retrieved data. Code is as shown below.
+An error handling feature has been added to the retrieval function to handle transient errors that are rectified upon retries. A retry logic and check-pointing feature has also been added to the function to create a more robust from of data retrieval. The implemented retry logic and check-pointing ensures smooth handling of transient errors without losing previously retrieved data. Code is as shown below.
 
 ```python
 def get_weekly_with_retry(retries,last_stop):
