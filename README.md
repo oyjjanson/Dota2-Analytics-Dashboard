@@ -512,11 +512,7 @@ This project will have 3 Jobs/DAGs we can run:
 
 ## Historical Ingest
 
-Historical ingests obtains the earliest Saturday at 00:00 out of the most recent 4.
-
-Updates the a config file to the stated timestamp.
-
-Ingests data based on timestamp in config file.
+Historical ingest is done by a DAG that generally consists of 2 PythonOperators and 1 Python function.
 
 DAG is shown as bellow:
 
@@ -542,6 +538,12 @@ with DAG(
 
 get_UNIX_sunday_task >> main_task
 ```
+
+The PythonOperator "get_UNIX_sunday" obtains the earliest Saturday at 00:00 out of a list of the most recent 4. It then calls a python function "update_timestamp" that is not displayed in the shown DAG.
+
+The Python function "update_timestamp" updates a config file according to the obtained date by "get_UNIX_sunday". Dag runs the second PythonOperator known as "main"
+
+The PythonOperator "main" ingests data based on the config file's timestamp.
 
 ## Weekly Ingest
 
