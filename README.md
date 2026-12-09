@@ -539,13 +539,45 @@ with DAG(
 get_UNIX_sunday_task >> main_task
 ```
 
-The PythonOperator "get_UNIX_sunday" obtains the earliest Saturday at 00:00 out of a list of the most recent 4. It then calls a python function "update_timestamp" that is not displayed in the shown DAG.
+It runs in this sequence:
 
-The Python function "update_timestamp" updates a config file according to the obtained date by "get_UNIX_sunday". Dag runs the second PythonOperator known as "main"
+   1. The PythonOperator "get_UNIX_sunday" obtains the earliest Saturday at 00:00 out of a list of the most recent 4. It then calls a python function "update_timestamp" that is not displayed in the shown DAG.
 
-The PythonOperator "main" ingests data based on the config file's timestamp.
+   2. The Python function "update_timestamp" updates a config file according to the obtained date by "get_UNIX_sunday". Dag runs the second PythonOperator known as "main"
+
+   3. The PythonOperator "main" ingests data based on the config file's timestamp.
 
 ## Weekly Ingest
+
+DAG is shown as bellow:
+
+```python
+with DAG(
+    dag_id="weekly_ingest",
+    start_date=datetime(2026, 11, 6),
+    schedule=timedelta(seconds=60),
+    catchup=False,
+    max_active_runs=1
+) as dag:
+
+    from_db_update_config_task = PythonOperator(
+        task_id="from_db_update_config",
+        python_callable=from_db_update_config
+    )
+
+    main_task = PythonOperator(
+        task_id="main",
+        python_callable=main
+    )
+```
+
+It runs in this sequence:
+
+   1. The PythonOperator "from_db_update_config" obtains the latest timestamp from the database and checks the current time, if at least a week has passed, calls a python function "update_timestamp" that is not displayed in the shown DAG.
+
+   2. The Python function "update_timestamp" runs and has been mentioned above.
+
+   3. The PythonOperator "main" runs and has been mentioned above.
 
 ## Clear Database
 
