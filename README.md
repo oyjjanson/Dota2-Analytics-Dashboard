@@ -504,13 +504,44 @@ We shall be using a weekly scheduled trigger on Airflow for scheduling and orche
 We will be checking for an existence of data records on our database and start our data collection form the latest timestamp available. This ensures that data ingested will start from the week after our latest timestamp in our database, thus continuing our weekly data ingestion.
 
 This project will have 3 Jobs/DAGs we can run:
-   1. Historical Ingest - This provides a list of the latest past 4 Saturdays at 00:00 and ingests data from the earliest Satuday in the list. The Historical ingest should only be done after "Clear Database" job(an empty database)
+   1. Historical Ingest - This provides a list of the earliest past 4 Saturdays at 00:00 and ingests data from the earliest Satuday in the list. The Historical ingest should only be done after "Clear Database" job(an empty database)
    2. Weekly Ingest - This is the main way we ingest data after having at least one set of weekly data on the database
    3. Clear Database - This truncates the entire database while preserving roles of tables/schemas on database
 
 <img width="1914" height="536" alt="airflow_dags" src="https://github.com/user-attachments/assets/a2aa0d66-b7f5-409c-bb19-7504e0824489" />
 
 ## Historical Ingest
+
+Historical ingests obtains the earliest Saturday at 00:00 out of the most recent 4.
+
+Updates the a config file to the stated timestamp.
+
+Ingests data based on timestamp in config file.
+
+DAG is shown as bellow:
+
+```python
+#DAG function: Starts uploads data 4 weeks ago
+with DAG(
+    dag_id="historical_ingest_4_weeks",
+    schedule="@once",
+    catchup=False,
+    max_active_runs=1
+) as dag:
+
+    get_UNIX_sunday_task = PythonOperator(
+        task_id="get_UNIX_sunday",
+        python_callable=get_UNIX_sunday,
+        op_kwargs={"weeks_back": 4}
+    )
+
+    main_task = PythonOperator(
+        task_id="main",
+        python_callable=main
+    )
+
+get_UNIX_sunday_task >> main_task
+```
 
 ## Weekly Ingest
 
