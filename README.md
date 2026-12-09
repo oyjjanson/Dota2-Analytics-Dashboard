@@ -6,6 +6,21 @@ Data engineering project of an end-to-end pipleline from OpenDota API to a Strea
 - Implemented Apache Airflow DAGs to orchestrate scheduled data extraction, transformation and database updates
 - Containerised workflow orchestration using Docker
 
+# System Architecture Diagram
+
+<img width="776" height="483" alt="System Architecure2" src="https://github.com/user-attachments/assets/60e5db44-381c-4dbb-9428-3a20b78bb4b2" />
+
+# Technology Used
+Python/Pandas
+
+PostgreSQL/Neon
+
+Apache airflow
+
+Docker
+
+Streamlit
+
 # Table of Contents
 * [Project Objective](#project-objective)
 * [Existing Platforms](#existing-platforms)
@@ -603,22 +618,6 @@ with DAG(
 It runs in the following sequence:
 
    1. The PythonOperator "main_reset" truncates the "hero_stats" table on my connected database instead of resting it entirely. This is done to preserve the read and write roles available on the database for subsequent use.
-
-# System Architecture Diagram
-
-<img width="776" height="483" alt="System Architecure2" src="https://github.com/user-attachments/assets/60e5db44-381c-4dbb-9428-3a20b78bb4b2" />
-
-# Technology Used
-Python/Pandas
-
-PostgreSQL/Neon
-
-Apache airflow
-
-Docker
-
-Streamlit
-
 
 
 
