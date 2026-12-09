@@ -512,9 +512,9 @@ This project will have 3 Jobs/DAGs we can run:
 
 ## Historical Ingest
 
-Historical ingest is done by a DAG that generally consists of 2 PythonOperators and 1 Python function.
+Historical ingest is done by a DAG that consists of 2 PythonOperators and 1 Python function.
 
-DAG is shown as bellow:
+DAG is shown as below:
 
 ```python
 #DAG function: Starts uploads data 4 weeks ago
@@ -539,7 +539,7 @@ with DAG(
 get_UNIX_sunday_task >> main_task
 ```
 
-It runs in this sequence:
+It runs in the following sequence:
 
    1. The PythonOperator "get_UNIX_sunday" obtains the earliest Saturday at 00:00 out of a list of the most recent 4. It then calls a python function "update_timestamp" that is not displayed in the shown DAG.
 
@@ -549,7 +549,9 @@ It runs in this sequence:
 
 ## Weekly Ingest
 
-DAG is shown as bellow:
+Weekly Ingest is done by a DAG that consists of 2 PythonOperators and 1 Python function.
+
+DAG is shown as below:
 
 ```python
 with DAG(
@@ -571,7 +573,7 @@ with DAG(
     )
 ```
 
-It runs in this sequence:
+It runs in the following sequence:
 
    1. The PythonOperator "from_db_update_config" obtains the latest timestamp from the database and checks the current time, if at least a week has passed, calls a python function "update_timestamp" that is not displayed in the shown DAG.
 
@@ -580,6 +582,27 @@ It runs in this sequence:
    3. The PythonOperator "main" runs and has been mentioned above.
 
 ## Clear Database
+
+Clear Database is done by a DAG that consists of 1 PythonOperator.
+
+```python
+#DAG function: Clears database
+with DAG(
+    dag_id="clear_database",
+    schedule="@once",
+    catchup=False,
+    max_active_runs=1
+) as dag:
+
+    main_reset_task = PythonOperator(
+        task_id="main_reset",
+        python_callable=main_reset
+    )
+```
+
+It runs in the following sequence:
+
+   1. The PythonOperator "main_reset" truncates the "hero_stats" table on my connected database instead of resting it entirely. This is done to preserve the read and write roles available on the database for subsequent use.
 
 # System Architecture Diagram
 
