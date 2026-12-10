@@ -516,7 +516,7 @@ Pipeline architecture is quite straightforward, bronze layer ingests data from o
 
 We shall be using a weekly scheduled trigger on Airflow for scheduling and orchestration.
 
-We will be checking for an existence of data records on our database and start our data collection form the latest timestamp available. This ensures that data ingested will start from the week after our latest timestamp in our database, thus continuing our weekly data ingestion.
+Incremental batch ingestion will be how we choose to ingest new data. We will be checking for an existence of data records on our database and start our data collection form the latest timestamp available. This ensures that data ingested will start from the week after our latest timestamp in our database, thus continuing our weekly data ingestion.
 
 This project will have 3 Jobs/DAGs we can run:
    1. Historical Ingest - This provides a list of the earliest past 4 Saturdays at 00:00 and ingests data from the earliest Satuday in the list. The Historical ingest should only be done after "Clear Database" job(an empty database)
